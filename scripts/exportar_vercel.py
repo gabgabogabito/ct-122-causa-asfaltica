@@ -7,6 +7,7 @@ import shutil
 
 VISOR = Path(__file__).resolve().parents[1] / "Output Final" / "visor"
 ROOT = VISOR.parents[1]
+BASE = ROOT / "web/plantilla-base"
 FAN = "https://raw.githubusercontent.com/ruirangerfan/stereo_pothole_datasets/master"
 ASSETS = ("ejemplos.js", "nube.js", "portada.jpg", "marca.svg", "encuadre-animado.gif", "encuadre-ascii.gif")
 
@@ -30,12 +31,12 @@ def export(destination, samples, model):
     destination.mkdir(parents=True)
     (destination / "muestras").mkdir()
     for name in ASSETS:
-        shutil.copyfile(VISOR / name, destination / name)
+        shutil.copyfile((BASE if name == "ejemplos.js" else VISOR) / name, destination / name)
     for row in rows:
         name = row["case"] + ".js"
         shutil.copyfile(samples / name, destination / "muestras" / name)
 
-    html = (VISOR / "index.html").read_text()
+    html = (BASE / "index.html").read_text()
     html = replace_once(html, 'Carga una imagen y su nube de puntos para medir el bache en 3D.',
                         'Abre un caso de Fan o analiza tu propio par RGB + XYZ en el navegador.')
     scores = {r["case"]: r["iou"] for r in json.loads((ROOT / "resultados/seleccion_demo.json").read_text())}
@@ -64,7 +65,7 @@ def export(destination, samples, model):
         '<div class="wrap mast-inner">\n      <img class="ascii-brand" src="encuadre-ascii.gif" width="448" height="448" alt="" aria-hidden="true">')
     html = replace_once(html, '<i></i> Sistema local', '<i></i> Demo interactiva')
     (destination / "index.html").write_text(html)
-    css = (VISOR / "estilos.css").read_text()
+    css = (BASE / "estilos.css").read_text()
     css += """
 .demo-intro {display:flex;align-items:center;gap:16px;justify-content:space-between;padding:18px;margin-bottom:12px}
 .demo-intro h2 {font-size:20px;margin-bottom:5px}
@@ -82,7 +83,7 @@ def export(destination, samples, model):
 @media (prefers-reduced-motion: reduce) {.ascii-brand {display:none}}
 """
     (destination / "estilos.css").write_text(css)
-    app = (VISOR / "app.js").read_text()
+    app = (BASE / "app.js").read_text()
     app = replace_once(app, "  byId('file-mode-hint').hidden = !fileMode;", "  byId('file-mode-hint').hidden = true;")
     start = app.index("      try {\n        result = await window.buscarEjemploLocal")
     end = app.index("      prepareReport();", start)

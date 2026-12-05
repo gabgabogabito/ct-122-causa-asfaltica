@@ -22,6 +22,8 @@
     .modos {top:12px;left:12px}
     .modos button {border-radius:4px;padding:6px 10px;font-weight:600;font-size:12px}
     button[aria-pressed=true] {background:#35494a;color:#8ff0db}
+    .relieve-toggle {position:absolute;top:54px;left:12px;min-height:44px;padding:6px 10px;
+      background:#10181cee;border:1px solid #48555b;border-radius:6px;text-align:left}
     .botones {right:12px;bottom:13px}
     .botones button {width:30px;height:28px;display:grid;place-items:center;border-radius:3px;font-size:20px}
     .botones button:last-child {border-left:1px solid #36434a;margin-left:3px;border-radius:0 3px 3px 0}
@@ -37,7 +39,7 @@
     .vacio {height:100%;min-height:190px;display:grid;place-items:center;padding:20px;
       background:#131b20;color:#b9c9cd;text-align:center;font:14px/1.5 Arial,sans-serif}
     [hidden]{display:none!important}
-    @media(max-width:600px){.escena{min-height:290px}.modos{left:8px;top:9px}.leyenda{right:10px;top:10px}.botones{right:8px;bottom:10px}.regla{left:10px;bottom:11px}}
+    @media(max-width:600px){.escena{min-height:290px}.modos{left:8px;top:9px}.relieve-toggle{left:8px}.leyenda{right:10px;top:10px}.botones{right:8px;bottom:10px}.regla{left:10px;bottom:11px}}
   `;
 
   function bytes(base64) {
@@ -61,7 +63,7 @@
   }
 
   const cuant = (valores, p) => valores[Math.floor((valores.length - 1) * p)];
-  function medir({n, xyz, marcas}) {
+  function medir({n, xyz, marcas}, context) {
     const ejes = [[], [], []], centro = [[], [], []], profundidades = [];
     const tienePred = marcas.some(v => (v & 1) !== 0);
     for (let i = 0; i < n; i++) {
@@ -75,7 +77,7 @@
     }
     ejes.forEach(a => a.sort((x,y) => x-y));
     centro.forEach(a => a.sort((x,y) => x-y));
-    const c = centro[0].length ? centro : ejes;
+    const c = !context && centro[0].length ? centro : ejes;
     const limites = ejes.map(a => [cuant(a,0.01),cuant(a,0.99)]);
     const ancho = Math.max(1, ...limites.map(r => r[1]-r[0]));
     const d = profundidades.length ? (profundidades.sort((x,y)=>x-y),cuant(profundidades,0.98)) : -cuant(ejes[2],0.02);
@@ -111,9 +113,11 @@
       uniform vec3 uEsc;  // mm a espacio clip
       uniform vec2 uPan;
       uniform float uTam;
+      uniform float uZScale;
       varying vec3 vC;
       void main() {
         vec3 p=aP-uCentro;
+        p.z*=uZScale;
         float h=dot(p.xy,uAng.xy), l=dot(p.xy,vec2(-uAng.y,uAng.x));
         vec3 v=vec3(h,l*uAng.w+p.z*uAng.z,-l*uAng.z+p.z*uAng.w);
         gl_Position=vec4(v*uEsc+vec3(uPan,0.),1.);
@@ -148,7 +152,7 @@
       if(!gl.getProgramParameter(programa,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(programa));
       const pos=buffer(nube.xyz), rgb=buffer(nube.rgb), paleta=buffer(relieve), rejilla=buffer(new Float32Array());
       const ap=gl.getAttribLocation(programa,'aP'), ac=gl.getAttribLocation(programa,'aC');
-      const loc=Object.fromEntries(['uCentro','uAng','uEsc','uPan','uTam','uPuntos'].map(k=>[k,gl.getUniformLocation(programa,k)]));
+      const loc=Object.fromEntries(['uCentro','uAng','uEsc','uPan','uTam','uPuntos','uZScale'].map(k=>[k,gl.getUniformLocation(programa,k)]));
       return {
         dibujar(s,g) {
           gl.viewport(0,0,s.w*s.dpr,s.h*s.dpr);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -156,6 +160,7 @@
           gl.uniform4f(loc.uAng,s.ca,s.sa,s.cp,s.sp);
           gl.uniform3f(loc.uEsc,2*s.esc/s.w,2*s.esc/s.h,-1/(s.ancho*12));
           gl.uniform2f(loc.uPan,2*s.panX/s.w,-2*s.panY/s.h);
+          gl.uniform1f(loc.uZScale,s.zScale);
           gl.uniform1f(loc.uTam,s.tam*s.dpr);
           gl.disable(gl.DEPTH_TEST);gl.enableVertexAttribArray(ap);gl.disableVertexAttribArray(ac);
           gl.vertexAttrib3f(ac,0.15,0.20,0.22);gl.uniform1f(loc.uPuntos,0);
@@ -183,7 +188,7 @@
       dibujar(s,g) {
         const ox=s.w/2+s.panX, oy=s.h/2+s.panY, c=s.centro;
         function proyectar(a,i,out) {
-          const xx=a[i]-c[0], yy=a[i+1]-c[1], zz=a[i+2]-c[2], l=-s.sa*xx+s.ca*yy;
+          const xx=a[i]-c[0], yy=a[i+1]-c[1], zz=(a[i+2]-c[2])*s.zScale, l=-s.sa*xx+s.ca*yy;
           out[0]=ox+s.esc*(s.ca*xx+s.sa*yy);out[1]=oy-s.esc*(s.sp*l+s.cp*zz);out[2]=-l*s.cp+zz*s.sp;
         }
         ctx.setTransform(s.dpr,0,0,s.dpr,0,0);ctx.clearRect(0,0,s.w,s.h);
@@ -201,7 +206,7 @@
     };
   }
 
-  function montar(host,carga) {
+  function montar(host,carga,{context=false}={}) {
     if (!(host instanceof HTMLElement)) throw new TypeError('Falta el contenedor de la nube.');
     instalaciones.get(host)?.destruir();
     const soporte=document.createElement('div');
@@ -224,7 +229,10 @@
     let nube;
     try {nube=leer(carga);} catch {nube=null;}
     if(!nube){vacio('La geometría disponible es insuficiente para mostrar este bache en 3D.');return api;}
-    const bounds=medir(nube), relieve=colores(nube,bounds.dMax);
+    const bounds=medir(nube,context), relieve=colores(nube,bounds.dMax);
+    // El realce se atenúa cuando la profundidad ya es grande en relación con el ancho.
+    const realce=context ? 1 : Math.floor(10*recortar(.12*bounds.ancho/bounds.dMax,1,1.6))/10;
+    let zScale=realce;
     const escena=document.createElement('div');escena.className='escena';
     escena.innerHTML=`
       <canvas tabindex="0" aria-label="Nube de puntos 3D del bache. Arrastra para girar. Usa las flechas para girar, los signos más y menos para acercar y alejar, y la tecla Inicio para restablecer."></canvas>
@@ -232,6 +240,7 @@
         <button type="button" data-modo="Profundidad" aria-pressed="true">Profundidad</button>
         <button type="button" data-modo="RGB" aria-pressed="false">RGB</button>
       </div>
+      <button type="button" class="relieve-toggle" aria-label="Realzar eje Z" aria-pressed="true" ${realce === 1 ? 'hidden' : ''}></button>
       <div class="leyenda"><span class="barra"></span><div class="limites"><span>0</span><span class="limite"></span></div></div>
       <div class="regla"><span class="largo"></span><span class="trazo"></span></div>
       <div class="botones" role="group" aria-label="Controles de la vista 3D">
@@ -256,15 +265,23 @@
       escena.remove();vacio('El navegador no pudo dibujar la nube de puntos.');return api;
     }
     const azimutBase=-0.40, elevacionBase=0.70;
-    let azimut=azimutBase, elevacion=elevacionBase, zoom=1, panX=0, panY=0, modo='Profundidad';
+    let azimut=azimutBase, elevacion=elevacionBase, zoom=1, panX=0, panY=0, modo=context?'RGB':'Profundidad';
     const giroCompleto = 2 * Math.PI;
     const c=bounds.centro;
     const radiosEje=bounds.limites.map((limite,i)=>Math.max(...limite.map(v=>Math.abs(v-c[i]))));
     const radioHorizontal=Math.max(1,Math.hypot(radiosEje[0],radiosEje[1]));
-    const radioVertical=Math.max(1,Math.hypot(radioHorizontal,radiosEje[2]));
     const $=selector=>escena.querySelector(selector);
     $('.limite').textContent='≥ '+numero.format(bounds.dMax)+' mm';
     const modos=escena.querySelectorAll('[data-modo]');
+    for (const option of modos) option.setAttribute('aria-pressed',String(option.dataset.modo===modo));
+    $('.leyenda').hidden=modo!=='Profundidad';
+    const reliefButton=$('.relieve-toggle');
+    const setReliefLabel=()=>{
+      reliefButton.textContent='Relieve ×'+numero.format(zScale);
+      reliefButton.setAttribute('aria-pressed',String(zScale>1));
+    };
+    setReliefLabel();
+    reliefButton.addEventListener('click',()=>{zScale=zScale>1?1:realce;setReliefLabel();actualizar();},eventos);
     function dibujar() {
       frame=0;
       if(!vivo)return;
@@ -273,6 +290,7 @@
       const ww=Math.round(w*dpr),hh=Math.round(h*dpr);
       if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh;}
       // Un encuadre fijo conserva la escala métrica al pasar por debajo de la nube.
+      const radioVertical=Math.max(1,Math.hypot(radioHorizontal,radiosEje[2]*realce));
       const esc=Math.min(w*.47/radioHorizontal,h*.44/radioVertical)*zoom;
       const regla=pasoBonito(Math.min(52,w*.085)/esc);
       $('.largo').textContent=numero.format(regla)+' mm';$('.trazo').style.width=Math.round(regla*esc)+'px';
@@ -284,7 +302,7 @@
       }
       const tam=recortar(Math.min(w,h)*0.9/Math.sqrt(nube.n)*zoom,1.6,11);
       render.dibujar({w,h,dpr,centro:c,ancho:bounds.ancho,ca:Math.cos(azimut),sa:Math.sin(azimut),
-        cp:Math.cos(elevacion),sp:Math.sin(elevacion),esc,panX,panY,tam,modo},new Float32Array(geom));
+        cp:Math.cos(elevacion),sp:Math.sin(elevacion),esc,panX,panY,tam,modo,zScale},new Float32Array(geom));
     }
 
     function actualizar(){if(!frame && vivo) frame=requestAnimationFrame(dibujar);}

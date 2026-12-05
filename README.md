@@ -31,23 +31,13 @@
 
 En **Analizar archivos propios**, selecciona el PNG y el MAT alineados. La inferencia y las mediciones se ejecutan en el navegador. La primera carga descarga el modelo y las bibliotecas de análisis. El visor presenta la máscara, el relieve y la severidad estimada. Resalta la celda ASTM aplicable o indica qué requisito quedó fuera de rango. La validación manual y el IoU requieren una anotación, por lo que la vista de archivos propios muestra los resultados del modelo.
 
-**Prueba local con archivos propios.** Para ejecutar inferencia con un par PNG y MAT, sigue los pasos de preparación.
-
-**Preparación.** En una terminal, desde la raíz de este repositorio, usa Python 3.11. El primer comando de preparación descarga desde el repositorio de Fan el caso **2-38**, verifica sus archivos originales y genera su resultado para el visor.
+**Copia local de la interfaz de Vercel.** Desde la raíz del repositorio ejecuta:
 
 ```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r Modelo/requirements.txt
-.venv/bin/python scripts/preparar_demo.py
-.venv/bin/python "Output Final/visor/servidor.py" --abrir
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "Output Final/visor"
 ```
 
-1. Abre [127.0.0.1:8765](http://127.0.0.1:8765/) o la dirección indicada por la terminal.
-2. Carga `rgb.png` y `xyz.mat` desde `Output Final/inputs/2-38/` y pulsa **Analizar bache**.
-3. Verifica el caso 2-38. Con escala **0,75×**, muestra **86,53 % de IoU**, profundidad del modelo de **14,41 mm** y profundidad con el contorno manual de **14,46 mm**. Las dos mediciones producen **L · Baja**.
-4. Alterna RGB y máscara, gira la nube y revisa las dos mediciones y sus errores absolutos en **Referencia manual**.
-
-`scripts/preparar_demo.py --todos` prepara los diez pares. Después de preparar un caso puedes abrir [el HTML del visor](Output%20Final/visor/index.html) directamente desde el sistema de archivos y cargar el par para consultar el resultado precalculado. Con el servidor local se pueden analizar otros pares PNG y MAT compatibles.
+Abre [127.0.0.1:8765](http://127.0.0.1:8765/) en Chrome. El visor lleva las diez muestras precalculadas y el modelo ONNX. La carga de archivos propios requiere Internet para obtener los runtimes ONNX y Pyodide. Para reproducir la evaluación o usar la API de Python, instala `Modelo/requirements.txt` en un entorno Python 3.11 y usa `scripts/preparar_demo.py` para obtener los pares originales, o `scripts/preparar_demo.py --todos` para preparar los diez.
 
 **Qué automatiza.** La herramienta obtiene el contorno y propone la clase de severidad conforme a ASTM D6433-18. Para una captura de Fan con etiqueta asociada, compara la predicción píxel a píxel con la referencia y muestra su IoU. El área y la profundidad de referencia usan la máscara manual sobre la misma nube, por lo que el error compara las dos estimaciones geométricas.
 
@@ -88,7 +78,7 @@ La carpeta de plantilla es el paquete web del equipo con la portada, la animaci�
 | Componente | Origen y licencia | ¿Existía antes del 5 de diciembre? |
 |---|---|---|
 | Pothole Videos v2 | Muhammad Ihsan, Agus Harjoko y Muhammad Alfian Amrizal. Videos y máscaras públicas para entrenar y evaluar el modelo. **CC BY 4.0**. La portada del visor usa un fotograma redimensionado y superpone la predicción. [Dataset y licencia](https://doi.org/10.17632/5bwfg4v4cd.2) · [Identificador de la portada](resultados/fuente_portada.txt) | Sí |
-| Pothole Detection Datasets de Fan | Capturas públicas de Rui (Ranger) Fan para evaluación RGB + XYZ. El repositorio publica **MIT** para software y documentación. La fuente no presenta una licencia separada para los archivos de datos. El script obtiene los archivos desde la fuente original. [Dataset](https://github.com/ruirangerfan/stereo_pothole_datasets) · [Licencia del repositorio](https://github.com/ruirangerfan/stereo_pothole_datasets/blob/master/LICENSE) | Sí |
+| Pothole Detection Datasets de Fan | Capturas públicas de Rui (Ranger) Fan para evaluación RGB + XYZ. El repositorio publica **MIT** para software y documentación. La fuente no presenta una licencia separada para los archivos de datos. El script obtiene los archivos originales desde la fuente de Fan. El visor incluye imágenes WebP y resultados derivados de la selección. [Dataset](https://github.com/ruirangerfan/stereo_pothole_datasets) · [Licencia del repositorio](https://github.com/ruirangerfan/stereo_pothole_datasets/blob/master/LICENSE) | Sí |
 | PotholeBAF-Net | Maha Mesfer Alghamdi y Yakoop Qasim. Arquitectura descrita en un artículo **CC BY 4.0**. El código de esta entrega es la implementación de Causa Asfáltica y el checkpoint procede de su entrenamiento. [Artículo y licencia](https://doi.org/10.3390/s26154796) | Sí |
 | EfficientNet-B3 y pesos iniciales | Arquitectura de Mingxing Tan y Quoc V. Le. Se inicializó con `IMAGENET1K_V1` de TorchVision, cuyos pesos se atribuyen a Ross Wightman y sus colaboradores. TorchVision publica su código bajo **BSD-3-Clause** y señala que los pesos preentrenados pueden tener términos propios de sus datos. [EfficientNet](https://proceedings.mlr.press/v97/tan19a.html) · [TorchVision y términos de pesos](https://github.com/pytorch/vision) | Sí |
 | Dependencias | [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE), [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) y [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) bajo **BSD-3-Clause**. [OpenCV](https://github.com/opencv/opencv/blob/4.x/LICENSE) bajo **Apache-2.0**. [Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE) bajo **HPND**. [Albumentations 2.0.8](https://albumentations.ai/docs/license/) bajo **MIT**. [Matplotlib](https://matplotlib.org/stable/project/license.html) bajo su licencia basada en la **PSF**. [Python](https://docs.python.org/3/license.html) bajo la **PSF License**. | Sí |

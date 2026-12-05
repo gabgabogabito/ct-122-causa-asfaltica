@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15191d">
+  <title>Chapa Tu Bache · Visor de inspección</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2039V25a10%2010%200%200%201%2010-10h14m42%200h14a10%2010%200%200%201%2010%2010v14m0%2042v14a10%2010%200%200%201-10%2010H81m-42%200H25a10%2010%200%200%201-10-10V81%22%20stroke%3D%22%23FFCC00%22%20stroke-width%3D%2210.8%22%20%2F%3E%3Cpath%20d%3D%22M84%2038c-10-3-15-11-24-8-9%203-14%2011-24%2013-9%202-16%207-15%2016%201%209%209%2013%2018%2015%2010%202%2015%2012%2024%2016%2010%204%2020-1%2024-11%204-8%207-11%2013-16%2010-10-1-20-16-25Z%22%20stroke%3D%22%23F4F1E8%22%20stroke-width%3D%224.2%22%20%2F%3E%3Cpath%20d%3D%22M81%2048c-9-3-15-9-21-7-9%203-12%2010-23%2012-4%201-7%204-5%208%203%204%208%204%2014%206%208%203%2012%2011%2020%2014%207%203%2011-3%2014-9%204-7%209-10%2012-14%202-5-5-8-11-10Z%22%20stroke%3D%22%2344DEC5%22%20stroke-width%3D%223.8%22%20%2F%3E%3Cpath%20d%3D%22M68%2052c6-2%2012%202%2011%207-1%204-7%206-8%2011-1%203-5%203-7%201-3-4-8-4-9-8-1-4%204-7%2013-11Z%22%20stroke%3D%22%2344DEC5%22%20stroke-width%3D%223.6%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="ejemplos.js"></script>
+  <script defer src="nube.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="image-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.2" cy="9" r="1.4"/><path d="m3 17 5-4 3 2 4-5 6 6"/></symbol>
+    <symbol id="cube-icon" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/><path d="m7.4 4.6 9.1 5"/></symbol>
+    <symbol id="upload-icon" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="back-icon" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="check-icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="target-icon" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <img src="marca.svg" width="203" height="41" class="brand" alt="Chapa Tu Bache · Causa Asfáltica">
+      <span class="mast-divider"></span><span class="mast-title">Visor de inspección</span>
+      <span class="local-status"><i></i> Sistema local</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="charge" class="page">
+      <div class="page-heading">
+        <div class="eyebrow"><span></span> Análisis de pavimento</div>
+        <h1>Inspección de baches<span>.</span></h1>
+        <p>Carga una imagen y su nube de puntos para medir el bache en 3D.</p>
+      </div>
+      <div class="entry-layout">
+        <section class="input-card panel">
+          <div class="card-heading"><h2>Archivos de entrada</h2><span id="file-count" class="file-count" aria-live="polite">0 / 2</span></div>
+          <form id="upload-form">
+            <div class="upload-field" data-kind="rgb">
+              <div class="field-caption"><label for="rgb">Imagen RGB</label><span>PNG</span></div>
+              <label class="dropzone" for="rgb">
+                <span class="file-icon"><svg aria-hidden="true"><use href="#image-icon"/></svg></span>
+                <span class="file-description"><strong data-name>Seleccionar imagen</strong><small data-detail>o arrastra el archivo aquí</small></span>
+                <svg class="upload-arrow" aria-hidden="true"><use href="#upload-icon"/></svg>
+              </label>
+              <input type="file" id="rgb" accept=".png,image/png" aria-label="Seleccionar imagen RGB en PNG">
+            </div>
+            <div class="upload-field" data-kind="xyz">
+              <div class="field-caption"><label for="xyz">Nube de puntos XYZ</label><span>MAT</span></div>
+              <label class="dropzone" for="xyz">
+                <span class="file-icon"><svg aria-hidden="true"><use href="#cube-icon"/></svg></span>
+                <span class="file-description"><strong data-name>Seleccionar nube</strong><small data-detail>o arrastra el archivo aquí</small></span>
+                <svg class="upload-arrow" aria-hidden="true"><use href="#upload-icon"/></svg>
+              </label>
+              <p id="xyz-format" class="xyz-format"><code>xyzPoints</code> en mm · alineada al RGB</p>
+              <input type="file" id="xyz" aria-describedby="xyz-format" accept=".mat" aria-label="Seleccionar nube de puntos XYZ en MAT">
+            </div>
+            <p id="input-hint" class="input-hint">Elige los dos archivos de una misma carpeta de <code>inputs</code>.</p>
+            <div id="file-mode-hint" class="input-hint" hidden>En este modo puedes abrir los diez ejemplos incluidos. Para analizar un par nuevo, abre <code>Iniciar visor.command</code>.</div>
+            <p class="error-message" id="upload-error" role="alert" hidden></p>
+            <button type="submit" class="primary" id="run" aria-describedby="input-hint" disabled><span>Analizar bache</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button>
+          </form>
+        </section>
+        <figure class="preview panel">
+          <figcaption class="preview-head"><span><span class="little-square"></span><span id="preview-label">Captura de muestra</span></span><span id="preview-id">Muestra · Pothole Videos</span></figcaption>
+          <div class="preview-image">
+            <img id="cover" src="portada.jpg" alt="Bache en el pavimento con el contorno predicho">
+            <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span id="contour-label" class="photo-tag"><i></i> Contorno predicho</span>
+            <div class="scanline" aria-hidden="true"></div>
+          </div>
+          <div class="preview-meta"><span><small id="preview-meta-title">Modelo</small><b id="preview-meta-value">PotholeBAF-Net</b></span><span><small>Modalidad</small><b>RGB + XYZ</b></span></div>
+        </figure>
+      </div>
+    </div>
+    <div id="report" class="page" hidden tabindex="-1">
+      <div class="result-top"><button class="back-link" id="new-case"><svg aria-hidden="true"><use href="#back-icon"/></svg> Nueva inspección</button><span class="case-code" id="case-code"></span></div>
+      <div class="page-heading report-heading">
+        <div class="eyebrow"><span></span> Resultado de inspección</div>
+        <h1>Medición del bache<span>.</span></h1>
+        <div class="result-meta"><span id="image-facts"></span><span id="calculated-mode"></span></div>
+      </div>
+      <div class="object-bar"><label id="object-label" for="object-select">Bache seleccionado</label><select id="object-select"></select></div>
+      <div class="metrics-strip" aria-label="Mediciones y severidad ASTM">
+        <div><span>IoU del fotograma</span><strong id="iou-value" class="teal"></strong></div>
+        <div><span>Área proyectada</span><strong id="area-value"></strong></div>
+        <div><span>Profundidad máxima</span><strong id="depth-value"></strong></div>
+        <div><span>Diámetro medio</span><strong id="diameter-value"></strong></div>
+        <div><span>Severidad ASTM D6433-18</span>
+          <div class="severity-source"><span>Modelo</span><strong id="severity-value"></strong></div>
+          <div class="severity-source" id="severity-reference" hidden>
+            <span>Referencia manual</span><strong id="severity-reference-value"></strong>
+            <span id="severity-reference-depth"></span>
+          </div>
+          <a class="astm-link" href="#tabla-astm">Ver tabla X1.1 ↓</a>
+        </div>
+      </div>
+      <p id="model-note" class="metric-note"></p>
+      <div class="analyses">
+        <section class="panel results-panel">
+          <header class="result-panel-head"><h2>Detección 2D</h2><span class="panel-marker"><i></i> Modelo</span></header>
+          <div class="frame" id="prediction-figure">
+            <img class="frame-rgb" alt="Imagen RGB de entrada"><div class="frame-tint" aria-hidden="true"></div><img class="frame-mask" alt="Máscara inferida por PotholeBAF-Net" hidden>
+          </div>
+          <div class="mode-bar" data-figure="prediction-figure" role="group" aria-label="Vista de la detección">
+            <button type="button" data-mode="overlay" aria-pressed="true">Superpuesta</button><button type="button" data-mode="mask" aria-pressed="false">Máscara</button><button type="button" data-mode="rgb" aria-pressed="false">RGB</button>
+          </div>
+        </section>
+        <section class="panel results-panel">
+          <header class="result-panel-head"><h2>Relieve 3D</h2><svg aria-hidden="true" class="section-icon"><use href="#cube-icon"/></svg></header>
+          <div id="cloud-viewport"></div>
+        </section>
+      </div>
+      <section class="panel astm-panel" id="tabla-astm" aria-labelledby="astm-heading" tabindex="-1">
+        <h2 id="astm-heading">Severidad de baches</h2>
+        <table class="astm-table">
+          <caption>Tabla X1.1 de ASTM D6433-18 · Adaptación en milímetros</caption>
+          <colgroup><col></colgroup><colgroup span="3"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Profundidad máxima (mm)</th>
+              <th scope="colgroup" colspan="3">Diámetro medio (mm)</th>
+            </tr>
+            <tr>
+              <th scope="col">100–200</th><th scope="col">200–450</th><th scope="col">450–750</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">13 a ≤25</th>
+              <td class="astm-low">L</td><td class="astm-low">L</td><td class="astm-medium">M</td>
+            </tr>
+            <tr>
+              <th scope="row">&gt;25 a ≤50</th>
+              <td class="astm-low">L</td><td class="astm-medium">M</td><td class="astm-high">H</td>
+            </tr>
+            <tr>
+              <th scope="row">&gt;50</th>
+              <td class="astm-medium">M</td><td class="astm-medium">M</td><td class="astm-high">H</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="astm-key"><span><b class="sev-l">L</b> Baja</span><span><b class="sev-m">M</b> Media</span><span><b class="sev-h">H</b> Alta</span></p>
+        <p class="astm-note">Para diámetros <strong>mayores de 750 mm</strong>, el apartado X1.17.1.2 asigna <strong>M</strong> hasta 25 mm de profundidad y <strong>H</strong> por encima de 25 mm. El número equivalente de baches se calcula dividiendo el área en m² entre 0,5 m².</p>
+        <p class="astm-note">En el visor, 200 mm inicia la segunda columna y 450 mm la tercera. Los casos por debajo de 100 mm de diámetro o 13 mm de profundidad quedan fuera de la matriz.</p>
+        <p class="astm-note">Fuente <a class="astm-link" href="https://store.astm.org/d6433-18.html">ASTM International, ASTM D6433-18, tabla X1.1 y apartado X1.17.1.2</a>.</p>
+      </section>
+      <section id="reference-area" class="reference-area">
+        <div class="section-title"><div class="eyebrow"><span></span> Validación</div><h2>Referencia manual<span>.</span></h2></div>
+        <p id="reference-note" class="reference-note"></p>
+        <div class="reference-grid" id="reference-grid">
+          <div class="panel results-panel">
+            <header class="result-panel-head"><h3>Etiqueta de Fan</h3><span class="panel-marker yellow-mark"><i></i> Manual</span></header>
+            <div class="frame manual" id="reference-figure">
+              <img class="frame-rgb" alt="Imagen RGB de referencia"><div class="frame-tint" aria-hidden="true"></div><img class="frame-mask" alt="Máscara de referencia etiquetada a mano" hidden>
+            </div>
+            <div class="mode-bar" data-figure="reference-figure" role="group" aria-label="Vista de la etiqueta manual"><button data-mode="overlay" type="button" aria-pressed="true">Superpuesta</button><button data-mode="mask" type="button" aria-pressed="false">Máscara</button></div>
+          </div>
+          <section class="panel comparison">
+            <h3>Comparación de medidas</h3>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Medida</th><th scope="col">Modelo</th><th scope="col">Manual</th><th scope="col">Error abs.</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
+            <p class="table-foot" id="comparison-foot"></p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot wrap"><span>Causa Asfáltica <b>/</b> ConstruThon</span><span>Chapa Tu Bache</span></footer>
+  <div class="loading" id="loading" role="status" aria-live="polite" hidden>
+    <div class="load-box"><div class="load-art"><img src="encuadre-animado.gif" alt=""><svg aria-hidden="true"><use href="#target-icon"/></svg></div><h2>Analizando el bache<span>.</span></h2><p id="load-note">PotholeBAF-Net · Geometría XYZ</p><i class="loading-line" aria-hidden="true"></i></div>
+  </div>
+  <div id="transition" class="signal-pass" hidden aria-hidden="true"></div>
+  <noscript>Activa JavaScript en el navegador para utilizar el visor.</noscript>
+</body>
+</html>

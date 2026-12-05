@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-demo-web>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,12 @@
   <title>Chapa Tu Bache · Visor de inspección</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2039V25a10%2010%200%200%201%2010-10h14m42%200h14a10%2010%200%200%201%2010%2010v14m0%2042v14a10%2010%200%200%201-10%2010H81m-42%200H25a10%2010%200%200%201-10-10V81%22%20stroke%3D%22%23FFCC00%22%20stroke-width%3D%2210.8%22%20%2F%3E%3Cpath%20d%3D%22M84%2038c-10-3-15-11-24-8-9%203-14%2011-24%2013-9%202-16%207-15%2016%201%209%209%2013%2018%2015%2010%202%2015%2012%2024%2016%2010%204%2020-1%2024-11%204-8%207-11%2013-16%2010-10-1-20-16-25Z%22%20stroke%3D%22%23F4F1E8%22%20stroke-width%3D%224.2%22%20%2F%3E%3Cpath%20d%3D%22M81%2048c-9-3-15-9-21-7-9%203-12%2010-23%2012-4%201-7%204-5%208%203%204%208%204%2014%206%208%203%2012%2011%2020%2014%207%203%2011-3%2014-9%204-7%209-10%2012-14%202-5-5-8-11-10Z%22%20stroke%3D%22%2344DEC5%22%20stroke-width%3D%223.8%22%20%2F%3E%3Cpath%20d%3D%22M68%2052c6-2%2012%202%2011%207-1%204-7%206-8%2011-1%203-5%203-7%201-3-4-8-4-9-8-1-4%204-7%2013-11Z%22%20stroke%3D%22%2344DEC5%22%20stroke-width%3D%223.6%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="ejemplos.js"></script>
   <script defer src="nube.js"></script>
+  <script defer src="archivos-propios.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="comparacion.js"></script>
 </head>
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -25,17 +28,153 @@
     <div class="wrap mast-inner">
       <img src="marca.svg" width="203" height="41" class="brand" alt="Chapa Tu Bache · Causa Asfáltica">
       <span class="mast-divider"></span><span class="mast-title">Visor de inspección</span>
-      <span class="local-status"><i></i> Sistema local</span>
+      <span class="local-status"><i></i><span id="runtime-label">Sistema local</span></span>
+      <img class="ascii-brand" src="encuadre-ascii.gif" width="448" height="448" alt="" aria-hidden="true">
     </div>
   </header>
   <main class="wrap">
     <div id="charge" class="page">
-      <div class="page-heading">
-        <div class="eyebrow"><span></span> Análisis de pavimento</div>
-        <h1>Inspección de baches<span>.</span></h1>
-        <p>Carga una imagen y su nube de puntos para medir el bache en 3D.</p>
+      <div class="inspection-hero">
+        <div class="page-heading inspection-intro">
+          <h1>Inspección<br>de baches<span>.</span></h1>
+          <p>Captura el pavimento en campo. Revisa después el contorno, la profundidad y la severidad de cada bache a partir de una imagen y su nube de puntos.</p>
+          <div id="web-demo" class="web-demo" hidden>
+            <div class="demo-actions">
+              <button type="button" class="primary" id="open-demo"><span>Ver casos de prueba</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button>
+              <a href="#evidencia" class="secondary-action">Ver la evidencia</a>
+            </div>
+          </div>
+        </div>
+        <figure class="preview panel local-preview">
+          <figcaption class="preview-head"><span><span class="little-square"></span><span id="preview-label">Captura de muestra</span></span><span id="preview-id">Muestra · Pothole Videos</span></figcaption>
+          <div class="preview-image">
+            <img id="cover" src="portada.jpg" width="572" height="572" fetchpriority="high" alt="Bache en el pavimento con el contorno predicho">
+            <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span id="contour-label" class="photo-tag"><i></i> Contorno predicho</span>
+            <div class="scanline" aria-hidden="true"></div>
+          </div>
+          <div class="preview-meta"><span><small id="preview-meta-title">Modelo</small><b id="preview-meta-value">PotholeBAF-Net</b></span><span><small>Modalidad</small><b>RGB + XYZ</b></span></div>
+        </figure>
+        <figure class="comparison-illustration panel" aria-labelledby="scene-title">
+          <figcaption id="scene-title">Medir en la vía o revisar desde gabinete</figcaption>
+          <div id="field-scenes" class="field-scenes">
+          <div class="scene-step manual-step">
+            <div class="scene-heading"><h2>Medición manual</h2><div class="scene-time"><strong>1 h o más</strong><span>Mapeo de una sección</span></div></div>
+            <svg class="field-scene" viewBox="0 0 440 110" aria-hidden="true" focusable="false">
+              <defs>
+                <g id="field-walker-figure">
+                  <path id="field-leg-back" class="worker-legs" d="M0 52-8 66l-4 12"/>
+                  <path id="field-leg-front" class="worker-legs" d="M2 52l8 13 8 13"/>
+                  <path class="worker-vest" d="M-8 28 6 26l5 25-20 4z"/>
+                  <path class="worker-reflective" d="M-6 35 8 34m-15 10 16-1"/>
+                  <path id="field-arm-walking" class="worker-arm" d="M4 31l5 12 9 4"/>
+                  <circle class="walker-head" cx="2" cy="20" r="8"/>
+                  <path class="worker-helmet" d="M-7 16a9 9 0 0 1 18 0h3v3H-8v-3z"/>
+                </g>
+                <radialGradient id="field-sun-glow"><stop stop-color="#ffd45d" stop-opacity=".3"/><stop offset="1" stop-color="#ffd45d" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="397" cy="22" r="46" fill="url(#field-sun-glow)"/>
+              <circle id="field-sun" class="field-sun" cx="397" cy="22" r="9"/>
+              <path id="field-sun-rays" class="field-sun-rays" d="M397 4v5m0 26v6m-18-19h5m26 0h6m-32-13 4 4m18 18 4 4m0-26-4 4m-18 18-4 4"/>
+              <path class="field-heat" d="M366 46q-4 4 0 8t0 8m14-16q-4 4 0 8t0 8m14-16q-4 4 0 8t0 8"/>
+              <path class="scene-ground" d="M0 80h166l26 13 28 7h33l26-7 17-13h144v30H0z"/>
+              <path class="scene-road" d="M0 80h166q11 0 21 10l33 10h33q26-4 43-20h144"/>
+              <path class="scene-markings" d="M15 92h32m-24 8h19m269-8h47m-62 10h38m51-11h36"/>
+              <g id="field-inspector" class="field-rig">
+                <ellipse id="field-shadow" class="field-shadow" cx="133" cy="79" rx="32" ry="3"/>
+                <path id="field-inspector-leg-back" class="worker-legs rig-back" d="M123 60l15 3 1 14"/>
+                <path id="field-inspector-leg-front" class="worker-legs" d="M124 62l-11 4-2 11"/>
+                <path id="field-inspector-boots" class="worker-boots" d="M106 78h11m17 0h11"/>
+                <path id="field-inspector-arm-back" class="worker-arm rig-back" d="M143 45l12 12 10 3"/>
+                <path id="field-inspector-vest" class="worker-vest" d="M140 38l11 11-22 18-13-8z"/>
+                <path id="field-inspector-reflective" class="worker-reflective" d="M136 42l11 10m-17-4 11 9"/>
+                <path id="field-inspector-arm" class="worker-arm" d="M146 45l14 15 24 9"/>
+                <g id="field-inspector-head" transform="translate(153 32) rotate(24)">
+                  <circle class="walker-head" cx="0" cy="0" r="8"/>
+                  <path class="worker-helmet" d="M-9-2a9 9 0 0 1 18 0h4v3H-9z"/>
+                  <path id="field-sweat" class="field-sweat" opacity="0" d="M9-3q-3 4-3 6a3 3 0 0 0 6 0q0-2-3-6z"/>
+                  <path id="field-sweat-late" class="field-sweat" opacity="0" d="M14 0q-2.5 3-2.5 5a2.5 2.5 0 0 0 5 0q0-2-2.5-5z"/>
+                </g>
+                <g id="field-carried-rules" opacity="0"><path class="field-carried-long" d="m-30-13 61 19"/><path class="field-carried-short" d="m-12-6 28 18"/></g>
+              </g>
+              <defs><g id="field-crouch-figure">
+                <path class="worker-boots" d="M92 79h25m-46 0h16"/>
+                <path class="worker-legs" d="M121 59l-22-1-12 20m36-16 18 12-23 4"/>
+                <path class="worker-vest" d="m123 34 23 7 9 13-27 12-15-10z"/>
+                <path class="worker-reflective" d="m116 52 21 9m-16-18 19 7"/>
+                <path class="worker-arm" d="m146 48 16 15 22 6"/>
+                <g transform="translate(155 34) rotate(22)"><circle class="walker-head" r="9"/><path class="worker-helmet" d="M-10-2a10 10 0 0 1 20 0h4v3h-24z"/></g>
+              </g></defs>
+              <g id="field-companion-walking" class="field-companion" opacity="0"><use href="#field-walker-figure" transform="scale(-1 1)"/></g>
+              <g id="field-companion-crouch" class="field-companion" opacity="0"><use href="#field-crouch-figure" transform="translate(451 0) scale(-1 1)"/></g>
+              <g id="field-tool-bag" opacity="0"><rect x="90" y="67" width="28" height="12" rx="3" class="field-notebook"/><path d="M98 67v-3h12v3" class="field-tool-mark"/></g>
+              <g id="field-straightedge"><rect class="survey-rule" x="145" y="72" width="169" height="8" rx="2"/><path class="survey-ticks" d="M157 73v4m12-4v3m12-3v4m12-4v3m12-3v4m12-4v3m12-3v4m12-4v3m12-3v4m12-4v3m12-3v4m12-4v3m12-3v4"/></g>
+              <g id="field-depth-rule"><rect class="survey-depth" x="228" y="52" width="8" height="48" rx="1"/><path class="survey-ticks" d="M231 58h4m-3 7h3m-4 7h4m-3 7h3m-4 7h4m-3 7h3"/>
+                <path id="field-reading" class="depth-arrow" d="M246 83v14m-3-11 3-3 3 3m-6 8 3 3 3-3"/></g>
+              <g id="field-radio" opacity="0"><rect x="171" y="29" width="8" height="14" rx="2" class="field-notebook"/><path class="field-tool-mark" d="M175 29v-5m10 6q6 5 0 10m5-13q10 8 0 16"/></g>
+              <g id="field-confirm" opacity="0"><circle cx="229" cy="34" r="12" class="field-confirm-bg"/><path class="field-check" d="m224 34 4 4 7-8"/></g>
+              <g id="field-notebook" opacity="0"><rect x="164" y="47" width="31" height="20" rx="2" class="field-notebook"/><path class="field-tool-mark" d="M171 52h17m-17 5h17m-17 5h12"/><path id="field-pencil" class="field-pencil" d="m177 57 10-11"/></g>
+            </svg>
+            <p id="field-manual-status" class="scene-status">Medición, verificación y registro en campo</p>
+            <p>Una regla cruza el bache y otra mide su profundidad.</p>
+          </div>
+          <div class="scene-step drone-step">
+            <div class="scene-heading"><h2>Captura con dron</h2><div class="scene-time"><strong>&lt;10 min</strong><span>Solo tiempo de vuelo</span></div></div>
+            <svg class="field-scene" viewBox="0 0 440 110" aria-hidden="true" focusable="false">
+              <defs><pattern id="field-point-pattern" width="12" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#77e5cf"/><circle cx="9" cy="8" r=".75" fill="#438d82"/></pattern></defs>
+              <path class="scene-ground" d="M0 80h166l26 13 28 7h33l26-7 17-13h144v30H0z"/>
+              <path class="scene-road" d="M0 80h166q11 0 21 10l33 10h33q26-4 43-20h144"/>
+              <path class="flight-path" d="M23 23h394m-6-4 6 4-6 4"/>
+              <g id="field-cloud"><path fill="url(#field-point-pattern)" d="M20 71h147l28 12 25 10h36l26-8 21-14h117v17H306l-26 12-23 8h-39l-35-10-21-10H20z"/><path class="cloud-profile" d="M22 80h139l29 12 30 8h35l25-7 23-13h116"/></g>
+              <g id="field-processor" opacity="0"><rect class="processor-window" x="151" y="13" width="138" height="41" rx="5"/><path class="processor-grid" d="M160 24h22m-22 8h15m111-8h-10m10 8h-17"/><circle class="processor-light" cx="220" cy="28" r="5"/><path class="processor-track" d="M164 44h112"/><path id="field-progress" class="processor-progress" pathLength="1" d="M164 44h112"/></g>
+              <g id="field-drone">
+                <path class="camera-footprint" d="m318 48-30 33h71l-30-33z"/>
+                <path class="drone-arms" d="m309 33-16-11m42 11 16-11m-39 17-13 8m34-8 12 8"/>
+                <path class="drone-body" d="M307 29h30l-3 15h-24z"/>
+                <rect class="drone-camera" x="318" y="42" width="9" height="7" rx="2"/>
+                <path class="drone-rotors" d="M280 22h26m32 0h26m-75 25h20m25 0h20"/>
+              </g>
+            </svg>
+            <p id="field-drone-status" class="scene-status">Captura y reconstrucción de la nube</p>
+            <p>El dron toma imágenes al avanzar. La nube se reconstruye después.</p>
+          </div>
+          <div id="field-blackout" class="field-blackout" aria-hidden="true"><span>Siguiente bache…</span></div>
+          </div>
+          <div class="scene-controls"><a href="https://www.intactpublicentities.ca/storage/media/files/COE/Risk_Management_Considerations/Risk_Management_Considerations_for_Potholes_0525.pdf#page=3">Medición manual de referencia</a><button id="pause-scene" type="button" hidden>Pausar animación</button></div>
+          <p class="scene-source">Secuencia ilustrativa. Tiempos de tres casos en California. El tiempo de vuelo excluye la preparación, la fotogrametría y la revisión. <a href="https://rosap.ntl.bts.gov/view/dot/67845/dot_67845_DS1.pdf#page=2">Lane y Cheng, MTI (2023)</a></p>
+        </figure>
       </div>
-      <div class="entry-layout">
+      <section id="evidencia" class="evidence-section" aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">Lo que está en juego en la vía</h2>
+        <div class="evidence-grid">
+          <article>
+            <p class="evidence-place">Ruta PE-3ND, Perú · 2025</p>
+            <h3>96,93 % en estado malo o pésimo</h3>
+            <p>De los 83,861 km discontinuos evaluados. El MTC advirtió que una interrupción del tránsito afectaría la conectividad y el abastecimiento de centros poblados.</p>
+            <div class="condition-bar" role="img" aria-label="28,79 por ciento pésimo, 68,14 por ciento malo y 3,07 por ciento regular"><span></span><span></span><span></span></div>
+            <p class="condition-key">28,79 % pésimo · 68,14 % malo · 3,07 % regular</p>
+            <a href="https://busquedas.elperuano.pe/api/visor_html/2416939-1#:~:text=83.861%20km">MTC / El Peruano · R.M. 455-2025</a>
+          </article>
+          <article>
+            <p class="evidence-place">Gran Bretaña · 2024</p>
+            <h3>1.378 choques con víctimas</h3>
+            <p>La policía registró la superficie dañada, deficiente o con depósitos como posible factor contribuyente. La categoría abarca más que baches.</p>
+            <a href="https://questions-statements.parliament.uk/written-questions/detail/2026-01-02/102503/">Department for Transport · Registro STATS19</a>
+          </article>
+          <article>
+            <p class="evidence-place">Comas, Lima · 2022</p>
+            <h3>El riesgo de esquivar un bache</h3>
+            <p>Un motociclista cayó y murió tras ser arrollado. El reportaje vincula la caída con una maniobra para evitar un bache, según el relato recogido en el lugar.</p>
+            <a href="https://diariocorreo.pe/edicion/lima/comas-motociclista-fallecio-tras-ser-arrollado-por-bus-alimentador-del-metropolitano-rmmn-noticia/">Diario Correo · Reportaje de Comas</a>
+          </article>
+        </div>
+        <article class="wellbeing-note">
+          <h3>Menos tareas junto al tránsito y bajo el sol</h3>
+          <p>El contacto con vehículos es un riesgo del trabajo vial y el sol directo aumenta la carga térmica. En el flujo que proponemos, el equipo sigue preparando y capturando en campo. La revisión digital permite examinar las medidas desde otro lugar. El efecto del prototipo sobre la exposición del equipo está pendiente de medición.</p>
+          <p class="evidence-links"><a href="https://ops.fhwa.dot.gov/wz/workersafety/">FHWA · Seguridad en obras viales</a><a href="https://www.cdc.gov/niosh/bulletin/2020/heat-stress-construction.html">NIOSH · Estrés térmico</a></p>
+        </article>
+      </section>
+      <div id="entradas" class="entry-layout">
         <section class="input-card panel">
           <div class="card-heading"><h2>Archivos de entrada</h2><span id="file-count" class="file-count" aria-live="polite">0 / 2</span></div>
           <form id="upload-form">
@@ -64,20 +203,17 @@
             <button type="submit" class="primary" id="run" aria-describedby="input-hint" disabled><span>Analizar bache</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button>
           </form>
         </section>
-        <figure class="preview panel">
-          <figcaption class="preview-head"><span><span class="little-square"></span><span id="preview-label">Captura de muestra</span></span><span id="preview-id">Muestra · Pothole Videos</span></figcaption>
-          <div class="preview-image">
-            <img id="cover" src="portada.jpg" alt="Bache en el pavimento con el contorno predicho">
-            <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <span id="contour-label" class="photo-tag"><i></i> Contorno predicho</span>
-            <div class="scanline" aria-hidden="true"></div>
-          </div>
-          <div class="preview-meta"><span><small id="preview-meta-title">Modelo</small><b id="preview-meta-value">PotholeBAF-Net</b></span><span><small>Modalidad</small><b>RGB + XYZ</b></span></div>
-        </figure>
       </div>
     </div>
+    <section id="casos" class="case-gallery page" aria-labelledby="cases-heading" hidden tabindex="-1">
+      <div class="result-top"><button class="back-link" type="button" id="back-from-cases"><svg aria-hidden="true"><use href="#back-icon"/></svg> Volver a la portada</button></div>
+      <div class="gallery-heading"><div><h2 id="cases-heading">Casos de prueba</h2><p>Elige una captura pública de Fan procesada con PotholeBAF-Net. Casos seleccionados por coincidencia con la etiqueta manual.</p></div></div>
+      <p id="cases-status" role="status" hidden></p>
+      <div id="case-grid" class="case-grid"></div>
+      <p id="cases-error" class="error-message" role="alert" hidden></p>
+    </section>
     <div id="report" class="page" hidden tabindex="-1">
-      <div class="result-top"><button class="back-link" id="new-case"><svg aria-hidden="true"><use href="#back-icon"/></svg> Nueva inspección</button><span class="case-code" id="case-code"></span></div>
+      <div class="result-top"><button class="back-link" id="new-case"><svg aria-hidden="true"><use href="#back-icon"/></svg><span id="back-label">Nueva inspección</span></button><span class="case-code" id="case-code"></span></div>
       <div class="page-heading report-heading">
         <div class="eyebrow"><span></span> Resultado de inspección</div>
         <h1>Medición del bache<span>.</span></h1>
@@ -85,7 +221,7 @@
       </div>
       <div class="object-bar"><label id="object-label" for="object-select">Bache seleccionado</label><select id="object-select"></select></div>
       <div class="metrics-strip" aria-label="Mediciones y severidad ASTM">
-        <div><span>IoU del fotograma</span><strong id="iou-value" class="teal"></strong></div>
+        <div id="iou-metric"><span>IoU del fotograma</span><strong id="iou-value" class="teal"></strong></div>
         <div><span>Área proyectada</span><strong id="area-value"></strong></div>
         <div><span>Profundidad máxima</span><strong id="depth-value"></strong></div>
         <div><span>Diámetro medio</span><strong id="diameter-value"></strong></div>
@@ -111,7 +247,12 @@
         </section>
         <section class="panel results-panel">
           <header class="result-panel-head"><h2>Relieve 3D</h2><svg aria-hidden="true" class="section-icon"><use href="#cube-icon"/></svg></header>
+          <div class="mode-bar cloud-switch" id="cloud-switch" role="group" aria-label="Encuadre de la nube 3D" hidden>
+            <button type="button" data-cloud="detail" aria-pressed="true">Detalle del bache</button>
+            <button type="button" data-cloud="context" aria-pressed="false">Fotograma completo</button>
+          </div>
           <div id="cloud-viewport"></div>
+          <p id="cloud-caption" class="cloud-caption" aria-live="polite"></p>
         </section>
       </div>
       <section class="panel astm-panel" id="tabla-astm" aria-labelledby="astm-heading" tabindex="-1">
@@ -143,6 +284,7 @@
             </tr>
           </tbody>
         </table>
+        <p class="astm-caso" id="astm-caso"></p>
         <p class="astm-key"><span><b class="sev-l">L</b> Baja</span><span><b class="sev-m">M</b> Media</span><span><b class="sev-h">H</b> Alta</span></p>
         <p class="astm-note">Para diámetros <strong>mayores de 750 mm</strong>, el apartado X1.17.1.2 asigna <strong>M</strong> hasta 25 mm de profundidad y <strong>H</strong> por encima de 25 mm. El número equivalente de baches se calcula dividiendo el área en m² entre 0,5 m².</p>
         <p class="astm-note">En el visor, 200 mm inicia la segunda columna y 450 mm la tercera. Los casos por debajo de 100 mm de diámetro o 13 mm de profundidad quedan fuera de la matriz.</p>

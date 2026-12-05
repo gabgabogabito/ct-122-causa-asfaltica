@@ -121,6 +121,17 @@
     cargas.set(id, peticion);
     return peticion;
   }
+  async function recurso(nombre, signal) {
+    const response = await fetch('./muestras/' + nombre, {signal});
+    if (!response.ok) throw new Error('No se pudo cargar la muestra. Vuelve a intentarlo.');
+    return response;
+  }
+  window.listarCasosFan = async () => (await recurso('catalogo.json')).json();
+  window.cargarNubeFan = async (id, signal) => (await recurso(id + '-nube.json', signal)).json();
+  window.cargarDemoFan = async (id) => {
+    const [result, response] = await Promise.all([leerResultado(id), recurso(id + '-rgb.webp')]);
+    return {result, rgb: await response.blob()};
+  };
   window.buscarEjemploLocal = async (rgb, xyz) => {
     if (!globalThis.crypto?.subtle) return null;
     const rgbCandidates = ejemplos.filter(e => e.rgb_size === rgb.size);

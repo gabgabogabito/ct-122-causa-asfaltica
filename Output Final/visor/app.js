@@ -3,12 +3,14 @@
 (() => {
   const byId = id => document.getElementById(id);
   const charge = byId('charge');
+  const casePage = byId('casos');
   const report = byId('report');
   const form = byId('upload-form');
   const loading = byId('loading');
   const errorBox = byId('upload-error');
   const coverCase = byId('preview-id').textContent;
   const fileMode = location.protocol === 'file:';
+  const webDemo = document.documentElement.hasAttribute('data-demo-web');
   const files = {rgb: null, xyz: null};
   const fileLabels = {
     rgb: {button: 'Seleccionar imagen', ext: 'png'},
@@ -23,10 +25,16 @@
   const formatNumber = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2});
   const formatIou = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   let imageUrl = null;
+  let ownMaskUrl = null;
   let result = null;
   let precalculated = false;
   let cloudView = null;
   let cloudFrame = 0;
+  let cloudRequest;
+  let cloudMode = 'detail';
+  const caseCatalog = new Map();
+  let demoTrigger;
+  let catalogLoad;
   let busy = false;
 
   function iconUse(owner, name) {
@@ -94,26 +102,67 @@
       setFile(kind, event.dataTransfer.files[0]);
     });
   }
-  byId('file-mode-hint').hidden = !fileMode;
+  byId('file-mode-hint').hidden = !fileMode || webDemo;
+  if (webDemo) {
+    byId('runtime-label').textContent = 'Demo web';
+    byId('web-demo').hidden = false;
+    byId('input-hint').textContent = 'Carga el RGB y su XYZ alineado en milímetros. Tus archivos se procesan en tu navegador.';
+  }
+  function loadCaseCatalog() {
+    if (catalogLoad) return;
+    byId('cases-error').hidden = true;
+    const status = byId('cases-status');
+    status.textContent = 'Cargando casos de prueba…';
+    status.hidden = false;
+    catalogLoad = window.listarCasosFan().then(cases => {
+      cases.sort((a, b) => (b.case === '2-38') - (a.case === '2-38') || (b.depth ?? -1) - (a.depth ?? -1));
+      for (const item of cases) {
+        caseCatalog.set(item.case, item);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'case-card';
+        const thumbnail = new Image(360, 216);
+        thumbnail.src = './muestras/' + item.case + '-mini.webp';
+        thumbnail.loading = 'lazy';
+        thumbnail.alt = '';
+        const label = document.createElement('strong');
+        label.textContent = 'Fan ' + item.case;
+        const measures = document.createElement('span');
+        measures.textContent = formatIou.format(item.iou * 100) + ' % IoU · ' + valueText(item.depth, 'mm');
+        card.append(thumbnail, label, measures);
+        card.addEventListener('click', () => openDemo(item.case, card, byId('cases-error')));
+        byId('case-grid').append(card);
+      }
+    }).catch(() => {
+      catalogLoad = null;
+      byId('cases-error').textContent = 'No se pudieron cargar los casos. Vuelve a la portada y abre el selector para reintentar.';
+      byId('cases-error').hidden = false;
+    }).finally(() => { status.hidden = true; });
+  }
 
   function setBusy(active) {
     busy = active;
     charge.inert = active;
+    casePage.inert = active;
     loading.hidden = !active;
     form.setAttribute('aria-busy', String(active));
     if (active) {
       byId('load-note').textContent = 'Comprobando el par RGB y XYZ…';
     }
   }
-  function switchPage(showReport) {
+  function switchPage(showReport, showCases = false) {
     report.hidden = !showReport;
-    charge.hidden = showReport;
+    casePage.hidden = !showCases;
+    charge.hidden = showReport || showCases;
+    // Keep the compare animation from drawing while the landing page is hidden.
+    charge.dispatchEvent(new Event(charge.hidden ? 'leave-landing' : 'return-to-landing'));
     const sweep = byId('transition');
     sweep.hidden = false;
     sweep.getAnimations?.().forEach(animation => { animation.cancel(); animation.play(); });
     window.setTimeout(() => { sweep.hidden = true; }, 800);
     window.scrollTo(0, 0);
     if (showReport) report.focus({preventScroll: true});
+    else if (showCases) casePage.focus({preventScroll: true});
     else byId('rgb').focus({preventScroll: true});
   }
   function analyzeLive(rgb, xyz) {
@@ -146,6 +195,44 @@
       request.send(data);
     });
   }
+  function showResult(rgbName) {
+    prepareReport(rgbName);
+    switchPage(true);
+    drawObject();
+  }
+  async function openDemo(id, trigger, errorBox) {
+    if (busy) return;
+    displayError('');
+    errorBox.hidden = true;
+    setBusy(true);
+    byId('load-note').textContent = 'Cargando la imagen y el resultado del caso ' + id + '…';
+    try {
+      const demo = await window.cargarDemoFan(id);
+      clearImageUrl();
+      imageUrl = URL.createObjectURL(demo.rgb);
+      result = demo.result;
+      precalculated = true;
+      demoTrigger = trigger;
+      byId('back-label').textContent = 'Volver a los casos';
+      showResult('Fan ' + id);
+    } catch (error) {
+      errorBox.textContent = error instanceof TypeError
+        ? 'No se pudo conectar con los datos de Fan. Vuelve a intentarlo.'
+        : error.message || 'No se pudo cargar el caso de prueba.';
+      errorBox.hidden = false;
+    } finally {
+      setBusy(false);
+      if (!errorBox.hidden) trigger.focus();
+    }
+  }
+  byId('open-demo').addEventListener('click', () => {
+    switchPage(false, true);
+    loadCaseCatalog();
+  });
+  byId('back-from-cases').addEventListener('click', () => {
+    switchPage(false);
+    byId('open-demo').focus({preventScroll: true});
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy || !files.rgb || !files.xyz) return;
@@ -155,20 +242,28 @@
       if (files.rgb.size + files.xyz.size > 160 * 1024 ** 2) {
         throw new Error('Selecciona un par RGB y XYZ de hasta 160 MiB en total.');
       }
-      try {
-        result = await window.buscarEjemploLocal(files.rgb, files.xyz);
-      } catch (error) {
-        if (fileMode || !error.muestraAusente) throw error;
-        result = null;
+      if (webDemo) {
+        result = await window.analizarArchivosPropios(files.rgb, files.xyz, text => {
+          byId('load-note').textContent = text;
+        });
+        if (ownMaskUrl) URL.revokeObjectURL(ownMaskUrl);
+        ownMaskUrl = URL.createObjectURL(result.prediction_mask);
+        result.prediction_mask = ownMaskUrl;
+        precalculated = false;
+      } else {
+        try {
+          result = await window.buscarEjemploLocal(files.rgb, files.xyz);
+        } catch (error) {
+          if (fileMode || webDemo || !error.muestraAusente) throw error;
+          result = null;
+        }
+        precalculated = Boolean(result);
+        if (!result) {
+          if (fileMode) throw new Error('Abre Iniciar visor.command para analizar este par. El HTML directo admite los diez pares de inputs.');
+          result = await analyzeLive(files.rgb, files.xyz);
+        }
       }
-      precalculated = Boolean(result);
-      if (!result) {
-        if (fileMode) throw new Error('Abre Iniciar visor.command para analizar este par. El HTML directo admite los diez pares de inputs.');
-        result = await analyzeLive(files.rgb, files.xyz);
-      }
-      prepareReport();
-      switchPage(true);
-      drawObject();
+      showResult(files.rgb.name);
     } catch (error) {
       switchPage(false);
       displayError(error instanceof TypeError && !fileMode ? 'No se pudo conectar al motor. Abre Iniciar visor.command y vuelve a intentarlo.' : error.message || 'No se pudo completar el análisis.');
@@ -178,12 +273,18 @@
   });
   byId('new-case').addEventListener('click', () => {
     cancelAnimationFrame(cloudFrame);
+    cloudRequest?.abort();
     cloudView?.destruir();
     cloudView = null;
     result = null;
+    if (ownMaskUrl) URL.revokeObjectURL(ownMaskUrl);
+    ownMaskUrl = null;
     form.reset();
     for (const kind of Object.keys(files)) setFile(kind, null);
-    switchPage(false);
+    switchPage(false, Boolean(demoTrigger));
+    demoTrigger?.focus();
+    demoTrigger = null;
+    byId('back-label').textContent = 'Nueva inspección';
   });
 
   function setFrame(frame, mask) {
@@ -202,7 +303,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
   }
-  for (const bar of document.querySelectorAll('.mode-bar')) {
+  for (const bar of document.querySelectorAll('.mode-bar[data-figure]')) {
     const frame = byId(bar.dataset.figure);
     bar.addEventListener('click', event => {
       const button = event.target.closest('button[data-mode]');
@@ -233,16 +334,21 @@
     }
     frame.style.setProperty('--frame-transform', 'translate(' + offsetX + '%, ' + offsetY + '%) scale(' + scale + ')');
   }
-  function prepareReport() {
+  function prepareReport(rgbName) {
+    cloudMode = 'detail';
+    byId('cloud-switch').hidden = !caseCatalog.get(result.case)?.context;
     byId('case-code').textContent = result.case ? 'FAN / ' + result.case : 'CAPTURA PROPIA';
-    byId('image-facts').textContent = files.rgb.name + ' · ' + result.width + ' × ' + result.height + ' px';
-    const mode = precalculated ? 'Resultado precalculado' : 'Inferencia local';
+    byId('image-facts').textContent = rgbName + ' · ' + result.width + ' × ' + result.height + ' px';
+    const mode = precalculated ? 'Resultado precalculado' : (webDemo ? 'Inferencia en el navegador' : 'Inferencia local');
     const scale = result.scale.toFixed(2).replace('.', ',');
     const selection = result.scale_selection === 'manual_iou' ? ' · Seleccionada por IoU manual' : ' · Escala predeterminada';
     byId('calculated-mode').textContent = mode + ' · PotholeBAF-Net · Escala RGB ' + scale + '×' + selection;
     setFrame(byId('prediction-figure'), result.prediction_mask);
     const annotated = Boolean(result.manual_mask);
+    byId('reference-area').hidden = !annotated;
     byId('reference-grid').hidden = !annotated;
+    byId('iou-metric').hidden = !annotated;
+    byId('iou-metric').parentElement.classList.toggle('metrics-own', !annotated);
     byId('reference-note').textContent = annotated
       ? 'El área y la profundidad de referencia se estiman sobre la nube XYZ con el contorno dibujado a mano. Son medidas derivadas, sin verificación en campo.'
       : 'Esta captura no tiene una etiqueta manual asociada. El IoU y los errores de medición requieren esa referencia.';
@@ -293,6 +399,7 @@
     const obj = currentObject();
     const predicted = obj?.prediction;
     const ref = obj?.reference;
+    window.explicarAstM(predicted);
     const severity = byId('severity-value');
     severity.textContent = severityText(predicted);
     severity.className = predicted?.severity ? 'sev-' + predicted.severity.toLowerCase() : 'severity-unrated';
@@ -333,21 +440,48 @@
     if (result.manual_mask && !ref && predicted) details.push('La predicción no coincide con un objeto de la etiqueta manual.');
     if (ref?.severity_reason) details.push('Referencia ASTM: ' + ref.severity_reason + '.');
     byId('comparison-foot').textContent = details.join(' ');
+    renderCloud();
+  }
+
+  function renderCloud() {
     cancelAnimationFrame(cloudFrame);
+    cloudRequest?.abort();
     cloudView?.destruir();
     cloudView = null;
     const host = byId('cloud-viewport');
+    const caption = byId('cloud-caption');
+    const context = cloudMode === 'context';
+    for (const button of byId('cloud-switch').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.cloud === cloudMode));
+    }
     const pending = document.createElement('p');
     pending.className = 'cloud-pending';
     pending.textContent = 'Preparando la vista 3D…';
     host.replaceChildren(pending);
+    caption.textContent = '';
+    const request = cloudRequest = new AbortController();
     // El navegador puede pintar la máscara y la tabla antes de iniciar WebGL.
     cloudFrame = requestAnimationFrame(() => {
-      cloudFrame = requestAnimationFrame(() => {
-        host.replaceChildren();
-        cloudView = window.NubeBache.montar(host, obj?.cloud || null);
+      cloudFrame = requestAnimationFrame(async () => {
+        try {
+          const data = context ? await window.cargarNubeFan(result.case, request.signal) : currentObject()?.cloud;
+          if (request.signal.aborted) return;
+          host.replaceChildren();
+          cloudView = window.NubeBache.montar(host, data || null, {context});
+          if (data) caption.textContent = context
+            ? formatNumber.format(data.count) + ' puntos muestreados de todo el fotograma.'
+            : 'El realce vertical se aplica solo al dibujo. Las medidas y el color usan mm reales.';
+        } catch {
+          if (!request.signal.aborted) pending.textContent = 'No se pudo cargar la nube. Vuelve a elegir el encuadre para reintentar.';
+        }
       });
     });
   }
+  byId('cloud-switch').addEventListener('click', event => {
+    const button = event.target.closest('[data-cloud]');
+    if (!button) return;
+    cloudMode = button.dataset.cloud;
+    renderCloud();
+  });
   byId('object-select').addEventListener('change', drawObject);
 })();

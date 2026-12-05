@@ -18,7 +18,8 @@ from urllib.parse import unquote, urlsplit
 HERE = Path(__file__).resolve().parent
 UPLOAD_LIMIT = 160 * 1024**2
 ANALYSIS_LOCK = threading.Lock()
-STATIC_EXTENSIONS = {".html", ".js", ".css", ".svg", ".jpg", ".png", ".gif", ".woff2", ".ico"}
+STATIC_EXTENSIONS = {".html", ".js", ".css", ".svg", ".jpg", ".png", ".gif", ".woff2", ".ico", ".webp", ".onnx", ".json"}
+BROWSER_MODULES = {"geometria_fan.py", "motor_geometria.py", "medicion.py", "space-grotesk-OFL.txt"}
 
 
 class Visor(BaseHTTPRequestHandler):
@@ -48,7 +49,8 @@ class Visor(BaseHTTPRequestHandler):
         if name == "/api/estado":
             return self.json_response(200, {"aplicacion": "chapa-tu-bache", "local": True})
         path = (HERE / (name.lstrip("/") or "index.html")).resolve()
-        if not path.is_relative_to(HERE) or path.suffix not in STATIC_EXTENSIONS or not path.is_file():
+        servable = path.suffix in STATIC_EXTENSIONS or (path.parent == HERE and path.name in BROWSER_MODULES)
+        if not path.is_relative_to(HERE) or not servable or not path.is_file():
             return self.send_error(HTTPStatus.NOT_FOUND)
         self.respond(200, mimetypes.guess_type(path.name)[0] or "application/octet-stream", path.stat().st_size)
         with path.open("rb") as source:
