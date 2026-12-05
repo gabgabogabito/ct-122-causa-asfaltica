@@ -9,7 +9,7 @@
 ## Antes de entregar
 
 - [x] El caso principal se puede ejecutar con los archivos de prueba indicados abajo.
-- [ ] Publicar el enlace de prueba y mantenerlo disponible hasta el final del Demo Day.
+- [x] Enlace público de prueba disponible.
 - [ ] Confirmar que la cuenta de AECODE indicada en el correo tenga acceso al repositorio privado.
 - [x] La entrega usa datos públicos y funciona sin claves.
 - [x] IA, datos, componentes reutilizados y trabajo previo declarados.
@@ -27,7 +27,9 @@
 
 ## 2. Cómo probar la solución — criterio B
 
-**Canal de prueba disponible.** Ejecución local con el repositorio y datos de prueba públicos. El enlace web del Demo Day queda pendiente. El visor funciona sin cuentas ni credenciales.
+**[Abrir la demo de Chapa Tu Bache](https://demo-vercel-chi-wheat.vercel.app/).** Elige uno de los diez fotogramas y pulsa **Ver resultado**. La demo incluye resultados precalculados, máscaras, comparación de severidad, tabla ASTM y un visor 3D interactivo. Se abre en el navegador sin instalación ni cuenta. La imagen RGB se carga desde el repositorio público de Fan.
+
+**Prueba local con archivos propios.** Para ejecutar inferencia con un par PNG y MAT, sigue los pasos de preparación.
 
 **Preparación.** En una terminal, desde la raíz de este repositorio, usa Python 3.11. El primer comando de preparación descarga desde el repositorio de Fan el caso **2-38**, verifica sus archivos originales y genera su resultado para el visor.
 
