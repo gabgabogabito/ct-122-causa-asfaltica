@@ -1,12 +1,7 @@
+<a name="chapa-tu-bache"></a>
 <p align="center">
-  <img src="Output%20Final/visor/encuadre-ascii.gif" width="132" height="132" alt="Animación del escaneo de un bache">
+  <img src="docs/banner-chapa-tu-bache.gif" width="1140" alt="Chapa Tu Bache · Causa Asfáltica, CT-122, ConstruThon 2026. Detección de baches y medición 3D para evaluar la severidad del pavimento.">
 </p>
-
-<h1 align="center">Chapa Tu Bache</h1>
-
-<p align="center"><strong>Causa Asfáltica · CT-122 · ConstruThon 2026</strong></p>
-
-<p align="center">Segmentación de baches, medición 3D y severidad ASTM para apoyar la inspección vial.</p>
 
 <p align="center">
   <a href="https://demo-vercel-chi-wheat.vercel.app/"><strong>Probar el visor ↗</strong></a>
