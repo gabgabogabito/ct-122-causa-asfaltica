@@ -38,9 +38,17 @@ El pavimento puede perder poca condición al comienzo y degradarse más rápido 
 
 En el proyecto final de carrera de **Muñoz Valiente y Salhua Vicuña (UTEC, 2026)**, dos pasadas de video generaron **4 849 fotogramas** y un mosaico con **16 unidades de muestra** delimitadas en San Borja. La comparación con la inspección de campo abarcó tres unidades consecutivas. El trabajo de campo a pie tomó **90 minutos** y transcribir los apuntes a Excel tomó **80 minutos**. La revisión con el visor de tesis, todavía en desarrollo y guiada por la ficha manual, tomó **320 minutos** en esas tres unidades, aparte del procesamiento de imágenes. Los tiempos describen la campaña de tesis. Medir el tiempo total de Chapa Tu Bache requiere un piloto propio. *Fuente: proyecto final de carrera, tablas 17, 19, 20 y 24.*
 
-![Vista del visor de tesis en la vía auxiliar de Javier Prado Este. En el mapa se resalta la unidad UM002 y a la derecha aparece su mosaico anotado.](docs/javier-prado-um002.png)
+![Visor de la tesis con la UM006 resaltada en el mapa de Javier Prado Este y la segmentación automática de grietas sobre el mosaico.](docs/javier-prado-um006-visor.webp)
 
-*Mapa y mosaico anotado de la UM002 en el visor de la tesis. Fuente: Muñoz Valiente y Salhua Vicuña (2026), proyecto final de carrera, UTEC.*
+*Visor de la tesis. El mapa ubica la UM006 y el panel lateral muestra la segmentación automática de grietas. Captura del proyecto final de carrera de Muñoz Valiente y Salhua Vicuña (UTEC, 2026). Mapa base © Esri.*
+
+![Editor CAD de la tesis para la UM006. La barra de herramientas permite medir y editar sobre el mosaico y la capa activa muestra los contornos de piel de cocodrilo.](docs/javier-prado-um006-cad.png)
+
+*Editor CAD de la tesis. El evaluador revisa los contornos, mide los deterioros y corrige el inventario por capas antes del cálculo del PCI.*
+
+<img src="docs/ficha-pci-um001-avance-7.png" width="720" alt="Ficha de inspección y cálculo del PCI de la UM001. Incluye datos de la muestra, esquema, catálogo de fallas, cantidades, valores deducidos y condición del pavimento.">
+
+*Ficha de inspección de la UM001, exportada durante el Avance 7 e incluida como ejemplo del formato. Muestra cómo se documentan las cantidades, los valores deducidos y el resultado del PCI. La comparación de campo usa los resultados finales de la tesis.*
 
 **Qué faltó registrar.** En la **UM001**, el equipo anotó **un bache en campo y cero en el inventario digital**. En la **UM002**, el PCI de campo y el del software difirieron en solo **un punto**, aunque la longitud registrada de grietas fue de **49,11 m en campo y 4,51 m en el software**. Parte de una grieta de borde quedó fuera del mosaico. Ambos casos muestran por qué conviene verificar la cobertura y revisar las cantidades por tipo de deterioro, incluso cuando los valores globales de PCI son cercanos. *Fuente: proyecto final de carrera, tablas 19 y 20.*
 
