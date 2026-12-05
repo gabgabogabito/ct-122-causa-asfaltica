@@ -27,9 +27,27 @@
 
 ## 2. Cómo probar la solución — criterio B
 
-**[Abrir Chapa Tu Bache en Vercel](https://demo-vercel-chi-wheat.vercel.app/).** Abre **Ver casos de prueba** y selecciona uno de los diez fotogramas. El visor muestra el resultado precalculado, el IoU, la comparación con la máscara manual, el relieve 3D y la tabla ASTM.
+**[Abrir Chapa Tu Bache en Vercel](https://demo-vercel-chi-wheat.vercel.app/)**. La demo abre en el navegador, sin instalación ni cuenta.
 
-En **Analizar archivos propios**, selecciona el PNG y el MAT alineados. La inferencia y las mediciones se ejecutan en el navegador. La primera carga descarga el modelo y las bibliotecas de análisis. El visor presenta la máscara, el relieve y la severidad estimada. Resalta la celda ASTM aplicable o indica qué requisito quedó fuera de rango. La validación manual y el IoU requieren una anotación, por lo que la vista de archivos propios muestra los resultados del modelo.
+### Opción 1. Explorar los casos de Fan
+
+1. En la portada, pulsa **Ver casos de prueba**.
+2. Elige uno de los diez fotogramas. Recomendamos **Fan 2-38** para ver un ejemplo **L · Baja**.
+3. Alterna RGB y máscara, gira el relieve 3D y abre **Ver tabla X1.1**. La sección **Referencia manual** muestra la etiqueta de Fan y permite revisar el IoU y los errores de medición.
+
+### Opción 2. Analizar los casos peruanos A y B
+
+**[Abrir la carpeta input-prueba](input-prueba)**. A y B son pares RGB + XYZ del conjunto de prueba propio peruano de Causa Asfáltica. Cada par está alineado sobre una cuadrícula de **1730 × 1028**.
+
+| Caso | Imagen RGB | Nube XYZ | Resultado esperado en la demo |
+|---|---|---|---|
+| [A](input-prueba/A) | [rgb.png](input-prueba/A/rgb.png) | [xyz.mat](input-prueba/A/xyz.mat) | **L · Baja**. Diámetro de 203,46 mm y profundidad de 16,65 mm. |
+| [B](input-prueba/B) | [rgb.png](input-prueba/B/rgb.png) | [xyz.mat](input-prueba/B/xyz.mat) | **Fuera de tabla**. Profundidad estimada de 12,09 mm, inferior a 13 mm. |
+
+1. Elige A o B y descarga sus dos archivos desde GitHub con **Download raw file**. Guarda ambos en la misma carpeta. Para cambiar de caso, descarga el otro par completo.
+2. Regresa al [visor de Vercel](https://demo-vercel-chi-wheat.vercel.app/) y baja a **Archivos de entrada**. Selecciona `rgb.png` en **Imagen RGB** y `xyz.mat` en **Nube de puntos XYZ**.
+3. Pulsa **Analizar bache**. En la primera ejecución, el navegador descarga el modelo y las bibliotecas de análisis. Los archivos de entrada se procesan en el navegador.
+4. Revisa la máscara, las medidas y el relieve. En **Ver tabla X1.1** verás la celda de severidad o el motivo por el que la medida queda fuera. A y B se entregan sin máscara manual, por lo que esta vista presenta las estimaciones del modelo.
 
 **Copia local de la interfaz de Vercel.** Desde la raíz del repositorio ejecuta:
 
