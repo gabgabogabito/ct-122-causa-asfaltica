@@ -1,10 +1,20 @@
-<p align="center"><img src="https://raw.githubusercontent.com/AECODE-ConstruThon/correo-assets/main/encabezado-construthon.jpg" alt="ConstruThon 2026" width="100%"></p>
+<p align="center">
+  <img src="Output%20Final/visor/encuadre-ascii.gif" width="132" height="132" alt="Animación del escaneo de un bache">
+</p>
 
-# Chapa Tu Bache
+<h1 align="center">Chapa Tu Bache</h1>
 
-> **ConstruThon 2026 · CT-122 · Causa Asfáltica**
->
-> Segmenta baches en imágenes de pavimento y, con una nube 3D alineada, estima sus medidas y su severidad para apoyar la inspección vial.
+<p align="center"><strong>Causa Asfáltica · CT-122 · ConstruThon 2026</strong></p>
+
+<p align="center">Segmentación de baches, medición 3D y severidad ASTM para apoyar la inspección vial.</p>
+
+<p align="center">
+  <a href="https://demo-vercel-chi-wheat.vercel.app/"><strong>Probar el visor ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="input-prueba">Descargar los casos peruanos A y B</a>
+</p>
+
+---
 
 ## Antes de entregar
 
