@@ -205,5 +205,5 @@ La regla de severidad se basa en ASTM D6433-18, tabla X1.1 y apartado X1.17.1.2.
 
 ## 7. Demo
 
-**Video de hasta 3 minutos** · Enlace pendiente.
+**https://drive.google.com/drive/folders/1_0XxTgRcSKiXpc864_LdbkHqsH6f1bz3?usp=drive_link
 <!-- Insertar aquí el enlace al video de demostración. -->
