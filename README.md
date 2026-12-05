@@ -56,12 +56,11 @@ python3.11 -m venv .venv
 
 ```sh
 .venv/bin/python -m pip install onnx
-.venv/bin/python scripts/preparar_demo.py --todos
 .venv/bin/python scripts/exportar_onnx.py /tmp/ct122-potholebaf.onnx
-.venv/bin/python scripts/exportar_vercel.py /tmp/ct122-sitio --modelo /tmp/ct122-potholebaf.onnx
+.venv/bin/python scripts/integrar_visor_equipo.py "/ruta/ChapaTuBache-CT122-Vercel-bucle" /tmp/ct122-sitio --modelo /tmp/ct122-potholebaf.onnx
 ```
 
-El sitio exportado se sirve por HTTP o HTTPS. Vercel aloja los archivos estáticos y el navegador obtiene los runtimes ONNX y Pyodide desde jsDelivr.
+La carpeta de plantilla es el paquete web del equipo con la portada, la animación, las miniaturas y el catálogo de Fan. El sitio exportado se sirve por HTTP o HTTPS. Vercel aloja los archivos estáticos y el navegador obtiene los runtimes ONNX y Pyodide desde jsDelivr.
 </details>
 
 ## 3. Uso de IA — criterio C
@@ -96,6 +95,7 @@ El sitio exportado se sirve por HTTP o HTTPS. Vercel aloja los archivos estátic
 | CAD de tesis, módulo de grietas y base experimental del modelo | Trabajo previo propio de Causa Asfáltica. El CAD para PCI y su flujo de grietas longitudinales y transversales son un proyecto de tesis separado. El código de segmentación, el entrenamiento y la primera versión del visor ya tenían trabajo previo al 5 de diciembre. | Sí |
 | Entrega CT-122 | Documentación, empaquetado reproducible y preparación de la demo de Chapa Tu Bache para el hackathon. | No |
 | ONNX, ONNX Runtime Web y Pyodide | [ONNX (Apache-2.0)](https://github.com/onnx/onnx/blob/main/LICENSE), [ONNX Runtime Web (MIT)](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) y [Pyodide (MPL-2.0)](https://github.com/pyodide/pyodide/blob/main/LICENSE). Ejecutan la segmentación y el análisis de XYZ dentro del navegador. | Sí |
+| Space Grotesk | [Space Grotesk](https://github.com/floriankarsten/space-grotesk), de Florian Karsten y colaboradores. **SIL Open Font License 1.1**. El sitio incluye el aviso de licencia distribuido junto con la fuente. | Sí |
 
 **Créditos adicionales de Fan.** Rui Fan, Umar Ozgunalp, Brett Hosking, Ming Liu e Ioannis Pitas, *Pothole Detection Based on Disparity Transformation and Road Surface Modeling*. Rui Fan, Xiao Ai y Naim Dahnoun, *Road Surface 3D Reconstruction Based on Dense Subpixel Disparity Map Estimation*. [Artículo de detección](https://doi.org/10.1109/TIP.2019.2933750) · [Citas solicitadas por los autores](https://github.com/ruirangerfan/stereo_pothole_datasets)
 
