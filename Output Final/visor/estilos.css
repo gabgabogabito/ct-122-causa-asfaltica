@@ -189,3 +189,19 @@ td {white-space:nowrap; font-size:12px}
 
 .xyz-format {font-size:11.5px; line-height:1.5; margin-top:6px; color:var(--muted)}
 .xyz-format code {font-family:var(--mono); color:#d4ddde; font-size:.95em}
+
+.astm-panel {margin-top:24px; padding:clamp(14px,3vw,26px); scroll-margin-top:18px}
+.astm-panel h2 {font-size:clamp(21px,2.3vw,28px); letter-spacing:-.035em}
+.astm-table {table-layout:fixed}
+.astm-table caption {text-align:left; color:var(--muted); font-size:13px; margin:7px 0 14px}
+.astm-table th,.astm-table td {text-align:center; padding:10px 4px; border:1px solid var(--line)}
+.astm-table thead tr:first-child th:first-child {width:32%}
+.astm-table th {background:var(--well); color:var(--ink); line-height:1.3; font-family:inherit; font-size:clamp(11px,1.4vw,14px)}
+.astm-table td {font-weight:700; font-size:15px}
+.astm-low {background:#1d3935; color:#8bf0d5}
+.astm-medium {background:#3a311b; color:#ffdb73}
+.astm-high {background:#412928; color:#ffb0a7}
+.astm-key {display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; font-size:13px}
+.astm-key b {margin-right:3px}
+.astm-note {margin-top:10px; color:var(--muted); font-size:13px; line-height:1.5}
+.astm-link {color:var(--teal); font-size:13px; text-underline-offset:3px}

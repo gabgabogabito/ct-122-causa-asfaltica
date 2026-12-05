@@ -95,6 +95,7 @@
             <span>Referencia manual</span><strong id="severity-reference-value"></strong>
             <span id="severity-reference-depth"></span>
           </div>
+          <a class="astm-link" href="#tabla-astm">Ver tabla X1.1 ↓</a>
         </div>
       </div>
       <p id="model-note" class="metric-note"></p>
@@ -113,6 +114,40 @@
           <div id="cloud-viewport"></div>
         </section>
       </div>
+      <section class="panel astm-panel" id="tabla-astm" aria-labelledby="astm-heading" tabindex="-1">
+        <h2 id="astm-heading">Severidad de baches</h2>
+        <table class="astm-table">
+          <caption>Tabla X1.1 de ASTM D6433-18 · Adaptación en milímetros</caption>
+          <colgroup><col></colgroup><colgroup span="3"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Profundidad máxima (mm)</th>
+              <th scope="colgroup" colspan="3">Diámetro medio (mm)</th>
+            </tr>
+            <tr>
+              <th scope="col">100–200</th><th scope="col">200–450</th><th scope="col">450–750</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">13 a ≤25</th>
+              <td class="astm-low">L</td><td class="astm-low">L</td><td class="astm-medium">M</td>
+            </tr>
+            <tr>
+              <th scope="row">&gt;25 a ≤50</th>
+              <td class="astm-low">L</td><td class="astm-medium">M</td><td class="astm-high">H</td>
+            </tr>
+            <tr>
+              <th scope="row">&gt;50</th>
+              <td class="astm-medium">M</td><td class="astm-medium">M</td><td class="astm-high">H</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="astm-key"><span><b class="sev-l">L</b> Baja</span><span><b class="sev-m">M</b> Media</span><span><b class="sev-h">H</b> Alta</span></p>
+        <p class="astm-note">Para diámetros <strong>mayores de 750 mm</strong>, el apartado X1.17.1.2 asigna <strong>M</strong> hasta 25 mm de profundidad y <strong>H</strong> por encima de 25 mm. El número equivalente de baches se calcula dividiendo el área en m² entre 0,5 m².</p>
+        <p class="astm-note">En el visor, 200 mm inicia la segunda columna y 450 mm la tercera. Los casos por debajo de 100 mm de diámetro o 13 mm de profundidad quedan fuera de la matriz.</p>
+        <p class="astm-note">Fuente <a class="astm-link" href="https://store.astm.org/d6433-18.html">ASTM International, ASTM D6433-18, tabla X1.1 y apartado X1.17.1.2</a>.</p>
+      </section>
       <section id="reference-area" class="reference-area">
         <div class="section-title"><div class="eyebrow"><span></span> Validación</div><h2>Referencia manual<span>.</span></h2></div>
         <p id="reference-note" class="reference-note"></p>
