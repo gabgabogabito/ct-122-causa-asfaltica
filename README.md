@@ -22,7 +22,13 @@
 
 ## 1. Problema e impacto — criterio A
 
-Un bache visible en una foto todavía necesita un registro con ubicación, dimensiones y severidad para incorporarse a una inspección vial. El **Índice de Condición del Pavimento (PCI)** resume la condición superficial de una unidad de muestra a partir del inventario de deterioros. Para los baches, la tabla X1.1 de ASTM D6433-18 asigna la severidad según el **diámetro medio y la profundidad máxima**. Medirlos a partir de imágenes requiere geometría calibrada. Qureshi et al. documentan que la evaluación manual consume tiempo, requiere personal entrenado y puede variar entre evaluadores. [ASTM D6433-18, tabla X1.1](https://store.astm.org/d6433-18.html) · [Qureshi et al. (2023), Automation in Construction](https://doi.org/10.1016/j.autcon.2023.104945)
+Para decidir dónde intervenir, los equipos de conservación necesitan registrar **dónde está cada bache, cuánto mide y qué tan profundo es**. El **Índice de Condición del Pavimento (PCI)** resume la condición superficial de una unidad de muestra a partir de su inventario de deterioros. Para los baches, la tabla X1.1 de ASTM D6433-18 combina el **diámetro medio** y la **profundidad máxima**. Un bache de 300 mm de diámetro, por ejemplo, pasa de severidad baja a media al cruzar de 25 a 26 mm de profundidad. La evaluación manual requiere personal entrenado y puede variar entre evaluadores. [ASTM D6433-18, tabla X1.1](https://store.astm.org/d6433-18.html) · [Qureshi et al. (2023), Automation in Construction](https://doi.org/10.1016/j.autcon.2023.104945)
+
+### El problema en las vías peruanas
+
+A diciembre de 2024, el Sistema Nacional de Carreteras tenía **175 853 km de vías existentes**, de los cuales **34 007 km** estaban pavimentados. En el indicador del MEF, el **41,5 % de la red vial nacional definitiva pavimentada no concesionada** estaba en buen estado. En los **83,861 km de tramos evaluados de la PE-3ND**, se reportó **28,79 % en estado pésimo y 68,14 % en estado malo**. En Lima y Callao, la Defensoría del Pueblo reportó baches y grietas en **35 de 49 puntos críticos** supervisados para su informe de 2019. Cada cifra corresponde a la red o a los tramos que evaluó su fuente. [MTC, Anuario Estadístico 2024](https://spwgm.proviasnac.gob.pe/WebMap/Content/Files/Resumen_%20AE_2024.pdf#page=3) · [MEF, indicador de condición vial, p. 90](https://www.mef.gob.pe/contenidos/presu_publ/sectr_publ/proy_2026/EM_PL_Presupuesto_SP_2026.pdf#page=90) · [MTC, R.M. 455-2025-MTC/01.02](https://busquedas.elperuano.pe/api/visor_html/2416939-1) · [Defensoría del Pueblo, informe de 2019, p. 17](https://www.defensoria.gob.pe/wp-content/uploads/2019/03/Informe-de-adjunt%C3%ADa-N-001-2019-DPAMASPPI.SP_.pdf#page=17)
+
+![Superficie pavimentada por jerarquía vial y resultados de evaluaciones específicas de condición en el Perú. Cada barra indica el conjunto de vías al que corresponde.](docs/evidencia/red-vial-peru.png)
 
 ### El deterioro del pavimento es no lineal
 
@@ -34,11 +40,32 @@ El pavimento puede perder poca condición al comienzo y degradarse más rápido 
 
 **Cuánto puede costar postergar.** Si el daño alcanza capas inferiores, una intervención de conservación superficial puede dar paso a rehabilitación o reconstrucción. El Banco Mundial señala que, cuando el deterioro lleva a la falla completa del tramo, reconstruir puede costar en promedio **tres veces o más** que mantener. La misma nota identifica costos indirectos para los usuarios, como mayor consumo de combustible y reparaciones de vehículos. La cifra corresponde a la referencia internacional y sirve para explicar el mecanismo de sobrecosto. Para presupuestar un tramo en Lima se necesitan sus cantidades de obra y precios unitarios. [Burningham y Stankevich (2005), Banco Mundial, §1.2–1.3](https://documents1.worldbank.org/curated/en/971161468314094302/pdf/339250rev.pdf#page=1)
 
-### Evidencia en Lima: vía auxiliar de Javier Prado Este
+### Cómo se mide un bache en campo
 
-En San Borja, la inspección a pie de **tres unidades de muestra** tomó **90 minutos** y pasar los apuntes a Excel tomó **80 minutos adicionales**. En la **UM001** se registró **un bache en campo que no quedó en el inventario digital**. El caso documenta dos dificultades de la inspección: el tiempo de pasar de la observación al registro y la necesidad de comprobar que el inventario incluya los daños observados en campo. *Fuente: Muñoz Valiente y Salhua Vicuña (UTEC, 2026), proyecto final de carrera, tablas 20 y 24.*
+1. **Ubicar el deterioro y medir su abertura.** El inspector identifica el borde y registra las dimensiones en planta para estimar el diámetro medio.
+2. **Tomar la profundidad.** Se apoya una regla rígida sobre el pavimento a ambos lados de la abertura. Con una regla graduada o cinta se mide desde la cara inferior de la regla rígida hasta el fondo en varios puntos y se registra la lectura máxima.
+3. **Registrar la severidad.** Se anotan la ubicación, las dimensiones y la profundidad máxima. Con el diámetro medio y esa profundidad se consulta la tabla X1.1. [Intact Public Entities, procedimiento de medición en campo, p. 3](https://www.intactpublicentities.ca/storage/media/files/COE/Risk_Management_Considerations/Risk_Management_Considerations_for_Potholes_0525.pdf#page=3) · [ASTM D6433-18, tabla X1.1](https://store.astm.org/d6433-18.html)
 
-Pasar parte de la medición a gabinete también puede reducir la exposición del inspector al tránsito. En las evaluaciones que describen Lane y Cheng, el levantamiento manual requirió control de tránsito. La FHWA identifica variabilidad entre evaluadores y advierte que, al trabajar con imágenes, la resolución y el contraste influyen en los deterioros que se logran distinguir. [Lane y Cheng (2023), Mineta Transportation Institute](https://transweb.sjsu.edu/sites/default/files/2202-Cheng-Pavement-Condition-Survey-Drones.pdf#page=12) · [FHWA, guía de calidad de datos de pavimentos](https://www.fhwa.dot.gov/pavement/management/qm/data_qm_guide.pdf#page=57)
+![Ingeniero agachado en la calzada que señala un deterioro visible junto a una junta.](docs/evidencia/inspeccion-ingeniero.jpg)
+
+*Inspección visual a ras de la calzada. El ingeniero señala el deterioro junto a una junta para examinarlo de cerca.*
+
+<details>
+<summary>Ver foto de medición manual con regla</summary>
+
+<img src="docs/evidencia/medicion-regla-campo.png" width="360" alt="Evaluador arrodillado con una regla recta y una cinta métrica sobre el pavimento.">
+
+*Levantamiento de campo con regla recta y cinta. La regla aporta una referencia de la superficie para tomar la lectura.*
+
+</details>
+
+### Tiempo en calzada y exposición del inspector
+
+En los casos documentados por Lane y Cheng en California, el mapeo manual de una sección podía tomar **una hora o más** y requería cierre de carril y control de tránsito. El vuelo se completaba en **menos de 10 minutos**. Ese intervalo mide la captura aérea. Preparar el levantamiento, reconstruir la geometría y revisar los resultados añade tiempo. [Lane y Cheng (2023), Mineta Transportation Institute](https://rosap.ntl.bts.gov/view/dot/67845/dot_67845_DS1.pdf#page=2)
+
+Como referencia del riesgo de trabajar cerca de vehículos, NIOSH registró **1 462 muertes laborales en obras viales de EE. UU. entre 2011 y 2022**. En **650 casos (44 %)** el trabajador fue atropellado por un vehículo en la zona de trabajo. La cifra abarca a todo el personal de obras viales de ese país. [NIOSH (2024), datos del BLS](https://www.cdc.gov/niosh/bulletin/2024/struck-by.html)
+
+![NIOSH registró 1 462 muertes laborales en obras viales de Estados Unidos entre 2011 y 2022. De ellas, 650 involucraron un atropello en la zona de trabajo.](docs/evidencia/riesgo-zonas-trabajo.png)
 
 **Qué aporta Chapa Tu Bache.** La demo delimita el bache con una máscara sobre la foto RGB y usa los puntos XYZ de la misma captura para medirlo respecto al pavimento circundante y proponer una severidad que el inspector puede verificar. Fan et al. documentan cómo la geometría estéreo permite identificar depresiones respecto a un modelo de la superficie vial. [Fan et al. (2020), IEEE Transactions on Image Processing](https://doi.org/10.1109/TIP.2019.2933750)
 
