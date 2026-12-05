@@ -22,7 +22,12 @@
 
 ## 1. Problema e impacto — criterio A
 
-**El problema.** Para inventariar baches y calcular el Índice de Condición del Pavimento (PCI), los equipos de conservación deben identificar el contorno, medir la profundidad y asignar la severidad de cada bache. Es un trabajo repetitivo y la medición presencial puede exponer a los inspectores al tránsito.
+**El problema.** Para que una inspección vial sirva al mantenimiento, cada bache debe pasar de una observación en campo a un registro verificable con ubicación, dimensiones y severidad. En el PCI, la tabla X1.1 clasifica los baches a partir de su **diámetro medio y profundidad máxima**. Una foto permite identificar un contorno. La medida física requiere geometría calibrada. [ASTM D6433-18, tabla X1.1](https://store.astm.org/d6433-18.html)
+
+- **Evidencia en Lima.** En un tramo de la avenida Sangarará, en Comas, la tesis de Tuesta Espinoza (2024) documentó el registro manual de fallas y severidades en fichas de campo y su posterior traslado a Excel para calcular la condición de cada sección. El caso muestra el trabajo que media entre observar un deterioro y obtener un índice para orientar el mantenimiento. [Tesis UTP en ALICIA–CONCYTEC](https://alicia.concytec.gob.pe/vufind/Record/UTPD_e808edf87ce07d59131dc729b91acc1e/Description)
+- **Tiempo en vía y seguridad.** Lane y Cheng (2023) revisaron tres casos de conservación en California. En el procedimiento descrito, el vuelo de captura toma **menos de 10 minutos** y el mapeo manual de una sección puede tomar **una hora o más**. El trabajo manual en carretera requirió control de tránsito. El tiempo de vuelo corresponde a la captura. La fotogrametría y la revisión siguen en gabinete. Las cifras pertenecen a ese estudio. El tiempo total de Chapa Tu Bache queda por medir en un piloto peruano. [Informe de Mineta Transportation Institute](https://transweb.sjsu.edu/sites/default/files/2202-Cheng-Pavement-Condition-Survey-Drones.pdf#page=12) · [Nota técnica del USDOT](https://rosap.ntl.bts.gov/view/dot/67845)
+- **Consistencia de la clasificación.** La FHWA identifica variabilidad al distinguir tipos de deterioro y niveles de severidad. También señala que la resolución y el contraste afectan la evaluación a partir de imágenes. Mostrar la foto, el contorno, las medidas y la regla ASTM permite al inspector revisar cómo se obtuvo la clasificación. [Guía de calidad de datos de pavimentos de la FHWA](https://www.fhwa.dot.gov/pavement/management/qm/data_qm_guide.pdf#page=57)
+- **Por qué combinar RGB y 3D.** Fan y colaboradores (2020) mostraron que comparar la geometría estéreo observada con un modelo de la superficie vial permite identificar depresiones. En Chapa Tu Bache, la máscara del RGB delimita dónde medir y la nube XYZ permite estimar las dimensiones con respecto al pavimento circundante. [Fan et al., IEEE Transactions on Image Processing](https://doi.org/10.1109/TIP.2019.2933750)
 
 **Usuarios.** Inspectores viales, equipos de conservación municipal e ingenieros que preparan levantamientos de PCI.
 
@@ -83,7 +88,28 @@ La carpeta de plantilla es el paquete web del equipo con la portada, la animaci�
 | PotholeBAF-Net, arquitectura de Alghamdi y Qasim | Segmentación binaria del bache. Adaptación a 572 × 572 y checkpoint entrenado por Causa Asfáltica | PyTorch en modo local y ONNX Runtime Web en el navegador |
 | Codex / ChatGPT de OpenAI | Apoyo para implementar, probar y documentar el prototipo | Durante el desarrollo |
 
-**Flujo automatizado.** El flujo de ejecución es una cadena de visión por computador con revisión humana. PotholeBAF-Net segmenta el RGB. La geometría ajusta un plano al pavimento alrededor del contorno y estima área, diámetro y profundidad a partir de XYZ. Las reglas de ASTM asignan severidad según diámetro y profundidad. La interfaz enseña las entradas y los resultados intermedios para revisarlos. La orquestación por agentes no aplica a este flujo.
+### Arquitectura de segmentación
+
+La **segmentación** asigna a cada píxel una probabilidad de pertenecer a un bache. Así obtenemos un contorno y podemos asociarlo con puntos XYZ de la misma zona. La figura muestra la arquitectura publicada de PotholeBAF-Net. [Alghamdi y Qasim (2026), sección 3.5](https://doi.org/10.3390/s26154796)
+
+![Figura 3 original. El RGB pasa por EfficientNet-B3 y un puente Transformer. El decodificador BAF recupera información de los bordes y la etapa final produce una máscara por píxel.](docs/potholebaf-net-figura-3.png)
+
+*Figura 3 de Maha Mesfer Alghamdi y Yakoop Qasim, Sensors, 26(15), 4796 (2026). Imagen original de la editorial, reproducida sin cambios bajo CC BY 4.0.* [Figura original](https://mdpi-res.com/sensors/sensors-26-04796/article_deploy/html/images/sensors-26-04796-g003.png) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+1. **Codificador EfficientNet-B3.** Lee la foto y extrae señales a distintas escalas. Las primeras capas conservan detalles de textura y borde. Las capas profundas resumen regiones más grandes.
+2. **Puente Transformer.** Relaciona regiones distantes en la representación más pequeña de la imagen. Ese contexto ayuda a interpretar partes de una misma zona dañada.
+3. **Decodificador BAF.** Recupera resolución por etapas. Combina el contexto del Transformer con los detalles que llegan por las conexiones S1–S4 y usa información de borde para delimitar el bache.
+4. **Refinamiento de borde.** Ajusta el contorno y produce una probabilidad por píxel. Un umbral convierte esas probabilidades en una máscara de bache.
+
+La figura muestra la entrada de **384 × 384 px** del paper. Nuestra implementación usa un lienzo de **572 × 572 px** y devuelve la máscara a la cuadrícula del RGB original. El modelo recibe los tres canales de la foto. El XYZ se usa después, en la medición física.
+
+### Del archivo a la severidad, paso a paso
+
+1. **Cargar un par alineado.** El RGB muestra cómo se ve el pavimento. La nube XYZ guarda tres coordenadas para los puntos válidos del mismo fotograma, en milímetros.
+2. **Dibujar el bache.** El visor ajusta la foto para el modelo. PotholeBAF-Net genera una máscara y el visor la devuelve al tamaño original para encontrar los puntos XYZ correspondientes.
+3. **Medir la depresión.** A partir de los puntos alrededor del bache, el sistema estima el plano del pavimento circundante. En ese plano calcula el área proyectada y el diámetro medio. La profundidad máxima es la mayor separación observada por debajo del plano entre los puntos válidos de la máscara.
+4. **Consultar la tabla ASTM.** El visor cruza diámetro medio y profundidad máxima. Por ejemplo, **A** mide **203,46 mm** de diámetro y **16,65 mm** de profundidad y clasifica **L · Baja**. **B** queda fuera de la tabla por sus **12,09 mm** de profundidad. [Casos peruanos A y B](#opción-2-analizar-los-casos-peruanos-a-y-b)
+5. **Revisar antes de inventariar.** El inspector puede comprobar la máscara sobre la foto, girar la nube y revisar la severidad sugerida. Si hay etiqueta manual, el IoU muestra qué fracción de la unión de ambas máscaras comparten. Para calcular el PCI de una unidad se necesita además revisar el inventario completo de deterioros, severidades y cantidades.
 
 **Verificación.** El checkpoint se entrenó con 40 épocas, semilla 42 y batch 2. En la prueba interna de Pothole Videos obtuvo **86,34 % de IoU** y **92,67 % de Dice**. En 67 fotogramas de Fan, la inferencia a escala fija 1× obtuvo **49,00 % de IoU promedio por fotograma**. Para la demo se compararon seis escalas de entrada por fotograma y se eligieron los diez con mayor coincidencia con la etiqueta manual. Sus IoU de **80,54 % a 88,78 %** describen esa selección. La escala se eligió con la misma anotación que se muestra en la comparación. [Métricas internas](resultados/metricas.json) · [Evaluación externa](resultados/fan_escala_1x.json) · [Selección de la demo](resultados/seleccion_demo.json)
 
