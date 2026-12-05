@@ -15,10 +15,10 @@
 
 - [x] El caso principal se puede ejecutar con los archivos de prueba indicados abajo.
 - [x] Enlace público de prueba disponible.
-- [ ] Confirmar que la cuenta de AECODE indicada en el correo tenga acceso al repositorio privado.
+- [x] Confirmar que la cuenta de AECODE indicada en el correo tenga acceso al repositorio privado.
 - [x] La entrega usa datos públicos y funciona sin claves.
 - [x] IA, datos, componentes reutilizados y trabajo previo declarados.
-- [ ] Enviar el formulario de entrega con el enlace a este repositorio.
+- [x] Enviar el formulario de entrega con el enlace a este repositorio.
 
 ## 1. Problema e impacto — criterio A
 
