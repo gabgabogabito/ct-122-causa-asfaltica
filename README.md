@@ -85,7 +85,7 @@ Como referencia del riesgo de trabajar cerca de vehículos, NIOSH registró **1 
 
 ### Opción 2. Analizar los casos peruanos A y B
 
-**[Abrir la carpeta input-prueba](input-prueba)**. A y B son pares RGB + XYZ del conjunto de prueba propio peruano de Causa Asfáltica. Cada par está alineado sobre una cuadrícula de **1730 × 1028**.
+**[Abrir la carpeta input-prueba](input-prueba)**. A y B son pares RGB + XYZ del conjunto de prueba propio de los Pantanos de Villa, Chorrillos de Causa Asfáltica. Cada par está alineado sobre una cuadrícula de **1730 × 1028**.
 
 | Caso | Imagen RGB | Nube XYZ | Resultado esperado en la demo |
 |---|---|---|---|
