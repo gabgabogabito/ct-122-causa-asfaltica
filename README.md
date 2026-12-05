@@ -50,15 +50,6 @@ El pavimento puede perder poca condición al comienzo y degradarse más rápido 
 
 *Inspección visual a ras de la calzada. El ingeniero señala el deterioro junto a una junta para examinarlo de cerca.*
 
-<details>
-<summary>Ver foto de medición manual con regla</summary>
-
-<img src="docs/evidencia/medicion-regla-campo.png" width="360" alt="Evaluador arrodillado con una regla recta y una cinta métrica sobre el pavimento.">
-
-*Levantamiento de campo con regla recta y cinta. La regla aporta una referencia de la superficie para tomar la lectura.*
-
-</details>
-
 ### Tiempo en calzada y exposición del inspector
 
 En los casos documentados por Lane y Cheng en California, el mapeo manual de una sección podía tomar **una hora o más** y requería cierre de carril y control de tránsito. El vuelo se completaba en **menos de 10 minutos**. Ese intervalo mide la captura aérea. Preparar el levantamiento, reconstruir la geometría y revisar los resultados añade tiempo. [Lane y Cheng (2023), Mineta Transportation Institute](https://rosap.ntl.bts.gov/view/dot/67845/dot_67845_DS1.pdf#page=2)
@@ -66,6 +57,22 @@ En los casos documentados por Lane y Cheng en California, el mapeo manual de una
 Como referencia del riesgo de trabajar cerca de vehículos, NIOSH registró **1 462 muertes laborales en obras viales de EE. UU. entre 2011 y 2022**. En **650 casos (44 %)** el trabajador fue atropellado por un vehículo en la zona de trabajo. La cifra abarca a todo el personal de obras viales de ese país. [NIOSH (2024), datos del BLS](https://www.cdc.gov/niosh/bulletin/2024/struck-by.html)
 
 ![NIOSH registró 1 462 muertes laborales en obras viales de Estados Unidos entre 2011 y 2022. De ellas, 650 involucraron un atropello en la zona de trabajo.](docs/evidencia/riesgo-zonas-trabajo.png)
+
+### Validación de la necesidad con Gestión y Desarrollo Vial Perú
+
+<img src="docs/evidencia/logo-gdv.png" width="235" alt="Logo de Gestión y Desarrollo Vial Perú (GDV).">
+
+Para **Gestión y Desarrollo Vial Perú (GDV)**, la prioridad es poder **volver al lugar exacto de cada deterioro** y repetir la medición con los mismos parámetros. En el levantamiento de sus necesidades, GDV señaló dificultades de georreferenciación con sus equipos de auscultación y planteó tres objetivos para su operación.
+
+- **Ubicar cada bache.** Asociar el registro con la posición GPS y la distancia recorrida, de modo que el equipo pueda localizarlo de nuevo para inspección o reparación.
+- **Estandarizar la captura.** Mantener fija la distancia entre la cámara y el pavimento y orientar la cámara perpendicularmente a la calzada. GDV propuso combinar GPS y odómetro y usar unidades de inspección de **4 × 50 m**.
+- **Registrar el bache con evidencia visual y medidas comparables.** Conservar la imagen y el contorno del deterioro, y reportar el área, el diámetro medio, la profundidad máxima y la severidad para que el inspector pueda revisar el registro.
+
+<img src="docs/evidencia/medicion-regla-campo.png" width="360" alt="El ingeniero Jhon y Alex Salhua durante la medición de un bache con regla y cinta en la calzada.">
+
+*El ingeniero Jhon y Alex Salhua durante una medición de campo. La regla recta sirve de referencia para medir la profundidad respecto a la superficie de la calzada.*
+
+La demo ya usa el par **RGB + XYZ alineado y calibrado en milímetros** para entregar el contorno y medidas con un criterio común. Asociar cada detección con coordenadas GPS y con su posición a lo largo del tramo queda para el piloto de campo.
 
 **Qué aporta Chapa Tu Bache.** La demo delimita el bache con una máscara sobre la foto RGB y usa los puntos XYZ de la misma captura para medirlo respecto al pavimento circundante y proponer una severidad que el inspector puede verificar. Fan et al. documentan cómo la geometría estéreo permite identificar depresiones respecto a un modelo de la superficie vial. [Fan et al. (2020), IEEE Transactions on Image Processing](https://doi.org/10.1109/TIP.2019.2933750)
 
