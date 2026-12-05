@@ -25,3 +25,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Datos Fan obtenidos del repositorio de los autores y resultados generados localmente
+/Output Final/inputs/
+/Output Final/visor/muestras/
+/Dataset 3D para testear el modelo/
+/Dataset Entrenamiento/
+/Resultados Entrenamiento/
+/Resultados Dataset 3d/

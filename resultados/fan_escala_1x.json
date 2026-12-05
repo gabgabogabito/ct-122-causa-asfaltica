@@ -1,0 +1,20 @@
+{
+  "todos": {
+    "fotogramas": 67,
+    "baches_anotados": 79,
+    "baches_asociados": 71,
+    "IoU": 0.49003773533963557,
+    "Dice": 0.6270305659837778,
+    "precision": 0.7265221022498674,
+    "sensibilidad": 0.666454230960962
+  },
+  "protocolo_articulo": {
+    "fotogramas": 55,
+    "baches_anotados": 64,
+    "baches_asociados": 58,
+    "IoU": 0.5325348696786537,
+    "Dice": 0.6696687354316253,
+    "precision": 0.7877853131334085,
+    "sensibilidad": 0.6887208806618397
+  }
+}

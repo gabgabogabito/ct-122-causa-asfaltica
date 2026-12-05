@@ -1,0 +1,9 @@
+# Versiones comprobadas con Python 3.11 en la reproducción a 572 × 572.
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+albumentations==2.0.8
+matplotlib==3.11.1
+scipy==1.17.1
+Pillow==12.3.0

@@ -1,0 +1,312 @@
+[
+  {
+    "case": "2-02",
+    "scale": 1.0,
+    "iou": 0.8877668063036106,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 33.25838957539282,
+      "diameter_mm": 66.41193199157715,
+      "depth_mm": 8.922320905721797,
+      "depth_p95_mm": 8.03738304439461,
+      "depth_raw_max_mm": 8.922320905721797,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9930165722113292,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 0.8594065826346636
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 34.38335182704907,
+      "diameter_mm": 68.91236114501953,
+      "depth_mm": 9.028541366276203,
+      "depth_p95_mm": 8.129652041196799,
+      "depth_raw_max_mm": 9.028541366276203,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9919690196486122,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 0.793246203852032
+    }
+  },
+  {
+    "case": "2-03",
+    "scale": 1.5,
+    "iou": 0.8681807190818964,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 38.820463165498914,
+      "diameter_mm": 69.50801849365234,
+      "depth_mm": 9.248504601390493,
+      "depth_p95_mm": 8.333150953111218,
+      "depth_raw_max_mm": 9.248504601390493,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9938185780850745,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 0.8825010336939587
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 34.598645889442615,
+      "diameter_mm": 68.80166625976562,
+      "depth_mm": 9.175903381617475,
+      "depth_p95_mm": 8.298436512296359,
+      "depth_raw_max_mm": 9.175903381617475,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9938367044371492,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.5088389367904065
+    }
+  },
+  {
+    "case": "2-38",
+    "scale": 0.75,
+    "iou": 0.865332502940973,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 269.05751767055796,
+      "diameter_mm": 187.5191421508789,
+      "depth_mm": 14.41261395875692,
+      "depth_p95_mm": 11.469307763050445,
+      "depth_raw_max_mm": 14.41261395875692,
+      "severity": "L",
+      "severity_reason": "Tabla X1.1 · ASTM D6433-18",
+      "coverage": 0.9996616904582374,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 2.25999968794265
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 250.61148087293367,
+      "diameter_mm": 189.43669891357422,
+      "depth_mm": 14.455193340661834,
+      "depth_p95_mm": 11.304329802841366,
+      "depth_raw_max_mm": 14.455193340661834,
+      "severity": "L",
+      "severity_reason": "Tabla X1.1 · ASTM D6433-18",
+      "coverage": 0.9996308884821827,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.9790956263229673
+    }
+  },
+  {
+    "case": "2-05",
+    "scale": 2.0,
+    "iou": 0.8517453043201927,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 38.678476754156705,
+      "diameter_mm": 70.523193359375,
+      "depth_mm": 9.095178706838206,
+      "depth_p95_mm": 8.358230471854576,
+      "depth_raw_max_mm": 9.095178706838206,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9935116072039992,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.1038122358303306
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 34.40713249095257,
+      "diameter_mm": 73.22026062011719,
+      "depth_mm": 9.019457723289198,
+      "depth_p95_mm": 8.324262135700954,
+      "depth_raw_max_mm": 9.019457723289198,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9931360177431073,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.4803813036570797
+    }
+  },
+  {
+    "case": "2-04",
+    "scale": 1.0,
+    "iou": 0.8394168918661744,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 37.05159668598185,
+      "diameter_mm": 68.93671417236328,
+      "depth_mm": 9.085418142323904,
+      "depth_p95_mm": 8.360168412339588,
+      "depth_raw_max_mm": 9.085418142323904,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9928249045249392,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.0493258535944903
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 31.95436762302211,
+      "diameter_mm": 69.22369575500488,
+      "depth_mm": 8.961303623263785,
+      "depth_p95_mm": 8.235371449843788,
+      "depth_raw_max_mm": 8.961303623263785,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9922558471701481,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.7672387570030959
+    }
+  },
+  {
+    "case": "1-04",
+    "scale": 1.5,
+    "iou": 0.8197026022304833,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 36.04412111795708,
+      "diameter_mm": 70.11006164550781,
+      "depth_mm": 45.91647735259256,
+      "depth_p95_mm": 44.54771018504994,
+      "depth_raw_max_mm": 45.91647735259256,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.6199491740787801,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.4655406584017865
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 43.19132936020385,
+      "diameter_mm": 84.4091796875,
+      "depth_mm": 45.88342531931731,
+      "depth_p95_mm": 44.4042823962692,
+      "depth_raw_max_mm": 45.88342531931731,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.6364182904834318,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.120855435546244
+    }
+  },
+  {
+    "case": "1-07",
+    "scale": 2.0,
+    "iou": 0.8127414025780632,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 28.712973025900205,
+      "diameter_mm": 69.06198120117188,
+      "depth_mm": 46.079380436618735,
+      "depth_p95_mm": 44.34820790313677,
+      "depth_raw_max_mm": 46.079380436618735,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.668989945155393,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 6.147043521230411
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 35.18176530702837,
+      "diameter_mm": 76.30963134765625,
+      "depth_mm": 46.045842523654514,
+      "depth_p95_mm": 44.08717569296178,
+      "depth_raw_max_mm": 46.045842523654514,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.6675524475524476,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 4.250739360601106
+    }
+  },
+  {
+    "case": "2-01",
+    "scale": 0.8,
+    "iou": 0.8112407407407407,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 36.026702928727346,
+      "diameter_mm": 66.93197059631348,
+      "depth_mm": 8.982401199893241,
+      "depth_p95_mm": 8.189042836424777,
+      "depth_raw_max_mm": 8.982401199893241,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9981358616127803,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 3.577492149204642
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 34.66773650412037,
+      "diameter_mm": 71.2792739868164,
+      "depth_mm": 9.033820676962536,
+      "depth_p95_mm": 8.233719955690008,
+      "depth_raw_max_mm": 9.033820676962536,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm y profundidad menor a 1 cm (mínimo ASTM: 13 mm)",
+      "coverage": 0.9972870320130223,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 2.38077816731005
+    }
+  },
+  {
+    "case": "1-03",
+    "scale": 1.5,
+    "iou": 0.8108008137599408,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 34.94066141920605,
+      "diameter_mm": 69.00870132446289,
+      "depth_mm": 46.10500862002543,
+      "depth_p95_mm": 44.47516875741201,
+      "depth_raw_max_mm": 46.10500862002543,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.7225045372050817,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 2.1250379621768056
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 42.89831006433572,
+      "diameter_mm": 82.30631256103516,
+      "depth_mm": 46.07479939065463,
+      "depth_p95_mm": 44.24353996871351,
+      "depth_raw_max_mm": 46.07479939065463,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.7308935537804199,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.022396862629339
+    }
+  },
+  {
+    "case": "1-01",
+    "scale": 1.5,
+    "iou": 0.8054473317367837,
+    "model": {
+      "label": "Bache",
+      "area_cm2": 35.12919714190691,
+      "diameter_mm": 69.47284317016602,
+      "depth_mm": 44.19565466892256,
+      "depth_p95_mm": 43.460275910043585,
+      "depth_raw_max_mm": 44.19565466892256,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.5688564476885645,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.7228517986014737
+    },
+    "reference": {
+      "label": "Bache",
+      "area_cm2": 43.59039633628095,
+      "diameter_mm": 82.9640121459961,
+      "depth_mm": 44.14680259155776,
+      "depth_p95_mm": 43.30086785919831,
+      "depth_raw_max_mm": 44.14680259155776,
+      "severity": null,
+      "severity_reason": "Fuera de tabla · diámetro < 100 mm",
+      "coverage": 0.6083279581452018,
+      "equivalent_count": null,
+      "pavement_noise_p95_mm": 1.0771942423503644
+    }
+  }
+]
