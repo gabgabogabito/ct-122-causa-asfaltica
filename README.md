@@ -151,7 +151,7 @@ La figura muestra la entrada de **384 × 384 px** del paper. Nuestra implementac
 
 **Verificación.** El checkpoint se entrenó con 40 épocas, semilla 42 y batch 2. En la prueba interna de Pothole Videos obtuvo **86,34 % de IoU** y **92,67 % de Dice**. Para la demo se compararon seis escalas de entrada por fotograma y se eligieron los diez con mayor coincidencia con la etiqueta manual. Sus IoU de **80,54 % a 88,78 %** describen esa selección. La escala se eligió con la misma anotación que se muestra en la comparación. [Métricas internas](resultados/metricas.json) · [Evaluación externa](resultados/fan_escala_1x.json) · [Selección de la demo](resultados/seleccion_demo.json)
 
-**Decisión profesional.** La persona responsable de la inspección confirma el contorno, determina si la captura es apta para medir y valida la severidad antes de incorporarla al inventario. La comparación manual en Fan comprueba la segmentación mediante su etiqueta. La precisión física requiere un contraste con mediciones de campo.
+**Decisión profesional.** La persona responsable de la inspección confirma el contorno, determina si la captura es apta para medir y valida la severidad antes de incorporarla al inventario. La comparación manual de prueba (dataset de Fan) comprueba la segmentación mediante su etiqueta. La precisión física requiere un contraste con mediciones de campo.
 
 ## 4. Viabilidad — criterio D
 
