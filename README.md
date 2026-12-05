@@ -1,70 +1,97 @@
-<p align="center"><img src="https://raw.githubusercontent.com/AECODE-ConstruThon/correo-assets/main/encabezado-construthon.jpg" alt="ConstruThon: un edificio dibujado con letras y símbolos de código" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AECODE-ConstruThon/correo-assets/main/encabezado-construthon.jpg" alt="ConstruThon 2026" width="100%"></p>
 
-# Nombre de tu proyecto
+# Chapa Tu Bache
 
-> **ConstruThon 2026** · Equipo **CT-___** · _Nombre del equipo_
-> Escribe aquí en una sola frase qué hace tu solución y para quién.
-
-Este README es parte de la evaluación: el jurado y el agente revisor lo leen primero. Reemplaza cada texto en _cursiva_ por el tuyo y borra las indicaciones. Si una sección no aplica, escribe «No aplica» y explica por qué.
+> **ConstruThon 2026 · CT-122 · Causa Asfáltica**
+>
+> Segmenta baches en imágenes de pavimento y, con una nube 3D alineada, estima sus medidas y su severidad para apoyar la inspección vial.
 
 ## Antes de entregar
 
-- [ ] La solución abre y completa su caso de uso principal **sin errores** (bases, art. 6.5).
-- [ ] Hay un enlace o canal para probarla (enlace, bot de Telegram o WhatsApp, formulario u otro) y **seguirá disponible hasta el final del Demo Day** (6.2 y 6.4).
-- [ ] Agregué como miembro de este repositorio la cuenta de AECODE que indica el correo de habilitación (6.3).
-- [ ] No hay claves, contraseñas ni datos personales en el repositorio **ni en su historial** (7.5).
-- [ ] Usé solo datos de prueba o públicos (2.7).
-- [ ] Declaré la IA que usé y los componentes reutilizados (secciones 3 y 5).
-- [ ] Envié el formulario de entrega con el enlace de este repositorio.
+- [x] El caso principal se puede ejecutar con los archivos de prueba indicados abajo.
+- [ ] Publicar el enlace de prueba y mantenerlo disponible hasta el final del Demo Day.
+- [ ] Confirmar que la cuenta de AECODE indicada en el correo tenga acceso al repositorio privado.
+- [x] La entrega usa datos públicos y funciona sin claves.
+- [x] IA, datos, componentes reutilizados y trabajo previo declarados.
+- [ ] Enviar el formulario de entrega con el enlace a este repositorio.
 
-## 1. Problema e impacto — criterio A (25 puntos)
+## 1. Problema e impacto — criterio A
 
-- **El problema real:** _¿Qué situación del sector AEC o de la educación tech digital resuelves? Que esté bien delimitada: dónde ocurre, a quién afecta._
-- **Para quién es:** _¿Quién usa la solución?_
-- **Qué cambia con ella:** _¿Qué hacía esa persona antes y qué hace ahora?_
+**El problema.** Para inventariar baches y calcular el Índice de Condición del Pavimento (PCI), los equipos de conservación deben identificar el contorno, medir la profundidad y asignar la severidad de cada bache. Es un trabajo repetitivo y la medición presencial puede exponer a los inspectores al tránsito.
 
-## 2. Cómo probar la solución — criterio B (25 puntos)
+**Usuarios.** Inspectores viales, equipos de conservación municipal e ingenieros que preparan levantamientos de PCI.
 
-- **Enlace o canal de prueba:** _URL, bot o formulario._
-- **Acceso:** _Si pide usuario o clave de prueba, ponlos aquí (solo datos de prueba, nunca reales)._
-- **Caso de uso principal, paso a paso:**
-  1. _Paso 1_
-  2. _Paso 2_
-  3. _Resultado que debe ver quien prueba_
-- **Qué hace la solución con la información:** _Avisa, recomienda, automatiza o guía una decisión. Mostrar datos en un tablero no basta._
-- **Ejecución local (opcional):** _Comandos para correrla, versión de las herramientas y qué variables de `.env.example` hay que completar._
+**Qué cambia.** Con una captura RGB y su nube XYZ, el inspector recibe un contorno propuesto, área, diámetro medio, profundidad máxima observada y una propuesta de severidad ASTM. Puede girar la nube 360°, revisar el contorno sobre la fotografía y decidir si acepta la lectura o si requiere volver al campo.
 
-## 3. Uso de IA — criterio C (15 puntos)
+**Relación con la tesis.** Causa Asfáltica desarrolla una herramienta CAD propia para PCI que ya automatiza el procesamiento de grietas longitudinales y transversales. Chapa Tu Bache explora cómo incorporar la medición de baches en ese flujo. El CAD de tesis y su código se mantienen en un proyecto independiente. Esta entrega cubre la segmentación, medición y severidad del bache. El cálculo del PCI total por unidad de muestra queda para la integración posterior.
 
-| Herramienta o modelo | Para qué se usa | Dónde corre |
+## 2. Cómo probar la solución — criterio B
+
+**Canal de prueba disponible.** Ejecución local con el repositorio y datos de prueba públicos. El enlace web del Demo Day queda pendiente. El visor funciona sin cuentas ni credenciales.
+
+**Preparación.** En una terminal, desde la raíz de este repositorio, usa Python 3.11. El primer comando de preparación descarga desde el repositorio de Fan el caso **2-38**, verifica sus archivos originales y genera su resultado para el visor.
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r Modelo/requirements.txt
+.venv/bin/python scripts/preparar_demo.py
+.venv/bin/python "Output Final/visor/servidor.py" --abrir
+```
+
+1. Abre [127.0.0.1:8765](http://127.0.0.1:8765/) o la dirección indicada por la terminal.
+2. Carga `rgb.png` y `xyz.mat` desde `Output Final/inputs/2-38/` y pulsa **Analizar bache**.
+3. Verifica el caso 2-38. Con escala **0,75×**, muestra **86,53 % de IoU**, profundidad del modelo de **14,41 mm** y profundidad con el contorno manual de **14,46 mm**. Las dos mediciones producen **L · Baja**.
+4. Alterna RGB y máscara, gira la nube y revisa las dos mediciones y sus errores absolutos en **Referencia manual**.
+
+`scripts/preparar_demo.py --todos` prepara los diez pares. Después de preparar un caso puedes abrir [el HTML del visor](Output%20Final/visor/index.html) directamente desde el sistema de archivos y cargar el par para consultar el resultado precalculado. Con el servidor local se pueden analizar otros pares PNG y MAT compatibles.
+
+**Qué automatiza.** La herramienta obtiene el contorno y propone la clase de severidad conforme a ASTM D6433-18. Para una captura de Fan con etiqueta asociada, compara la predicción píxel a píxel con la referencia y muestra su IoU. El área y la profundidad de referencia usan la máscara manual sobre la misma nube, por lo que el error compara las dos estimaciones geométricas.
+
+## 3. Uso de IA — criterio C
+
+| Herramienta o modelo | Uso | Dónde corre |
 |---|---|---|
-| _Ej.: Claude, ChatGPT, Gemini u otra_ | _Ej.: clasificar reportes de obra_ | _Parte de la solución / apoyo para construirla_ |
+| PotholeBAF-Net, arquitectura de Alghamdi y Qasim | Segmentación binaria del bache. Adaptación local a 572 × 572 y checkpoint entrenado por Causa Asfáltica | Inferencia PyTorch en CPU local |
+| Codex / ChatGPT de OpenAI | Apoyo para implementar, probar y documentar el prototipo | Durante el desarrollo |
 
-- **Flujos de automatización o agentes:** _Cuáles y qué hace cada uno. Se valoran dentro de este criterio (art. 7.1)._
-- **Cómo se verifica el resultado:** _De dónde sale cada resultado y cómo lo comprueba la persona (art. 2.3)._
-- **Quién decide al final:** _La solución fortalece el criterio profesional y no lo sustituye. Explica cómo queda la decisión en la persona._
+**Flujo automatizado.** El flujo de ejecución es una cadena de visión por computador con revisión humana. PotholeBAF-Net segmenta el RGB. La geometría ajusta un plano al pavimento alrededor del contorno y estima área, diámetro y profundidad a partir de XYZ. Las reglas de ASTM asignan severidad según diámetro y profundidad. La interfaz enseña las entradas y los resultados intermedios para revisarlos. La orquestación por agentes no aplica a este flujo.
 
-## 4. Viabilidad — criterio D (10 puntos)
+**Verificación.** El checkpoint se entrenó con 40 épocas, semilla 42 y batch 2. En la prueba interna de Pothole Videos obtuvo **86,34 % de IoU** y **92,67 % de Dice**. En 67 fotogramas de Fan, la inferencia a escala fija 1× obtuvo **49,00 % de IoU promedio por fotograma**. Para la demo se compararon seis escalas de entrada por fotograma y se eligieron los diez con mayor coincidencia con la etiqueta manual. Sus IoU de **80,54 % a 88,78 %** describen esa selección. La escala se eligió con la misma anotación que se muestra en la comparación. [Métricas internas](resultados/metricas.json) · [Evaluación externa](resultados/fan_escala_1x.json) · [Selección de la demo](resultados/seleccion_demo.json)
 
-- **Costo de operación:** _Estimado mensual, por uso o por usuario._
-- **Límites:** _Qué no hace todavía o dónde puede fallar._
-- **Datos necesarios:** _Qué datos requiere para funcionar de verdad y de dónde saldrían._
-- **Qué falta para un piloto:** _Los 3 pasos siguientes._
+**Decisión profesional.** La persona responsable de la inspección confirma el contorno, determina si la captura es apta para medir y valida la severidad antes de incorporarla al inventario. La comparación manual en Fan comprueba la segmentación mediante su etiqueta. La precisión física requiere un contraste con mediciones de campo.
+
+## 4. Viabilidad — criterio D
+
+- **Costo.** La ejecución local tiene un costo incremental de **US$0 en licencias de software y llamadas API** si ya se dispone de un equipo compatible. El levantamiento de datos y el tiempo de revisión tienen costos propios. Un servicio web con inferencia en vivo requiere memoria y cómputo en el servidor.
+- **Datos.** RGB en PNG y nube MATLAB con `xyzPoints` de dimensiones H × W × 3, registrada píxel a píxel, en milímetros y con Z de cámara positiva. Un piloto podría obtenerlas de visión estéreo calibrada o reconstrucción 3D validada.
+- **Límites.** Sombras, bordes débiles, falta de puntos, errores de registro y cambios de escala pueden afectar el contorno o las medidas. Para pares nuevos se usa escala 0,80×; la selección por IoU está disponible en los diez ejemplos con referencia. Cuando una medida cae fuera de la tabla, el visor enseña la causa. Una profundidad menor a 1 cm se identifica explícitamente y el mínimo tabulado para diámetros de 100 a 750 mm es 13 mm.
+- **Piloto.** Primero, levantar un tramo peruano con RGB, nube calibrada y mediciones independientes de campo. Segundo, evaluar detección, error geométrico y concordancia de severidad con un conjunto reservado. Tercero, integrar la salida de baches con el inventario del CAD y contrastar el PCI calculado frente al procedimiento de inspección.
 
 ## 5. Componentes reutilizados y licencias
 
-La solución se construye durante el hackathon (6.6). Se pueden reutilizar librerías abiertas y componentes propios previos, **declarados aquí**. El equipo responde por las licencias de lo que use (7.4).
-
 | Componente | Origen y licencia | ¿Existía antes del 5 de diciembre? |
 |---|---|---|
-| _Ej.: librería X_ | _Enlace y licencia_ | _Sí / No_ |
+| Pothole Videos v2 | Muhammad Ihsan, Agus Harjoko y Muhammad Alfian Amrizal. Videos y máscaras públicas para entrenar y evaluar el modelo. **CC BY 4.0**. La portada del visor usa un fotograma redimensionado y superpone la predicción. [Dataset y licencia](https://doi.org/10.17632/5bwfg4v4cd.2) · [Identificador de la portada](resultados/fuente_portada.txt) | Sí |
+| Pothole Detection Datasets de Fan | Capturas públicas de Rui (Ranger) Fan para evaluación RGB + XYZ. El repositorio publica **MIT** para software y documentación. La fuente no presenta una licencia separada para los archivos de datos. El script obtiene los archivos desde la fuente original. [Dataset](https://github.com/ruirangerfan/stereo_pothole_datasets) · [Licencia del repositorio](https://github.com/ruirangerfan/stereo_pothole_datasets/blob/master/LICENSE) | Sí |
+| PotholeBAF-Net | Maha Mesfer Alghamdi y Yakoop Qasim. Arquitectura descrita en un artículo **CC BY 4.0**. El código de esta entrega es la implementación de Causa Asfáltica y el checkpoint procede de su entrenamiento. [Artículo y licencia](https://doi.org/10.3390/s26154796) | Sí |
+| EfficientNet-B3 y pesos iniciales | Arquitectura de Mingxing Tan y Quoc V. Le. Se inicializó con `IMAGENET1K_V1` de TorchVision, cuyos pesos se atribuyen a Ross Wightman y sus colaboradores. TorchVision publica su código bajo **BSD-3-Clause** y señala que los pesos preentrenados pueden tener términos propios de sus datos. [EfficientNet](https://proceedings.mlr.press/v97/tan19a.html) · [TorchVision y términos de pesos](https://github.com/pytorch/vision) | Sí |
+| Dependencias | [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE), [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) y [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) bajo **BSD-3-Clause**. [OpenCV](https://github.com/opencv/opencv/blob/4.x/LICENSE) bajo **Apache-2.0**. [Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE) bajo **HPND**. [Albumentations 2.0.8](https://albumentations.ai/docs/license/) bajo **MIT**. [Matplotlib](https://matplotlib.org/stable/project/license.html) bajo su licencia basada en la **PSF**. [Python](https://docs.python.org/3/license.html) bajo la **PSF License**. | Sí |
+| CAD de tesis, módulo de grietas y base experimental del modelo | Trabajo previo propio de Causa Asfáltica. El CAD para PCI y su flujo de grietas longitudinales y transversales son un proyecto de tesis separado. El código de segmentación, el entrenamiento y la primera versión del visor ya tenían trabajo previo al 5 de diciembre. | Sí |
+| Entrega CT-122 | Documentación, empaquetado reproducible y preparación de la demo de Chapa Tu Bache para el hackathon. | No |
+
+**Créditos adicionales de Fan.** Rui Fan, Umar Ozgunalp, Brett Hosking, Ming Liu e Ioannis Pitas, *Pothole Detection Based on Disparity Transformation and Road Surface Modeling*. Rui Fan, Xiao Ai y Naim Dahnoun, *Road Surface 3D Reconstruction Based on Dense Subpixel Disparity Map Estimation*. [Artículo de detección](https://doi.org/10.1109/TIP.2019.2933750) · [Citas solicitadas por los autores](https://github.com/ruirangerfan/stereo_pothole_datasets)
+
+La regla de severidad se basa en ASTM D6433-18, tabla X1.1 y apartado X1.17.1.2. [Referencia ASTM D6433](https://store.astm.org/standards/d6433)
 
 ## 6. Equipo
 
-| Nombre | Rol |
+| Equipo | Rol en la entrega |
 |---|---|
-| _Nombre y apellido_ | _Qué hizo_ |
+| **Causa Asfáltica · CT-122** | Diseño de la propuesta PCI, adaptación y entrenamiento del modelo, geometría 3D, validación y visor |
+| [@gabgabogabito](https://github.com/gabgabogabito) | Contacto del repositorio |
+| Integrantes | Nombres y roles individuales pendientes de confirmación por el equipo |
 
-## 7. Demo (opcional)
+## 7. Demo
 
-_Enlace a un video de hasta 3 minutos._
+**Video de hasta 3 minutos** · Enlace pendiente.
+<!-- Insertar aquí el enlace al video de demostración. -->
