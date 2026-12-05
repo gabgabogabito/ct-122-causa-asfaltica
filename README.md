@@ -180,11 +180,16 @@ La regla de severidad se basa en ASTM D6433-18, tabla X1.1 y apartado X1.17.1.2.
 
 ## 6. Equipo
 
-| Equipo | Rol en la entrega |
+**Causa Asfáltica · CT-122**
+
+| Integrante | Aporte a Chapa Tu Bache |
 |---|---|
-| **Causa Asfáltica · CT-122** | Diseño de la propuesta PCI, adaptación y entrenamiento del modelo, geometría 3D, validación y visor |
-| [@gabgabogabito](https://github.com/gabgabogabito) | Contacto del repositorio |
-| Integrantes | Nombres y roles individuales pendientes de confirmación por el equipo |
+| **Christian Perez** | **Documentación y fotogrametría.** Organiza las fuentes y explica el método para que se pueda seguir desde la inspección en campo hasta la lectura de los resultados. También maneja las herramientas fotogramétricas para trabajar con las imágenes y la geometría del pavimento. |
+| **Gabriel Muñoz** | **Entrenamiento del modelo.** Entrena y ajusta el modelo de segmentación que delimita el bache píxel a píxel. El contorno que genera sirve de base para medir el deterioro en 3D. |
+| **Alex Salhua** | **Preparación de los casos de prueba peruanos.** Organiza los pares de fotografía RGB y nube XYZ de los casos A y B, de modo que cualquiera pueda cargarlos en el visor y explorar la medición y la severidad estimadas. |
+| **Yoshua Silvera** | **Despliegue del prototipo web.** Publica el visor en Vercel y deja disponible la demo para que el jurado pueda probar los ejemplos y cargar sus propios archivos desde el navegador. |
+
+**Contacto del repositorio** · [@gabgabogabito](https://github.com/gabgabogabito)
 
 ## 7. Demo
 
