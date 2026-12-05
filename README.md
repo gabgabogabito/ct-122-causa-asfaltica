@@ -36,31 +36,15 @@ El pavimento puede perder poca condición al comienzo y degradarse más rápido 
 
 ### Evidencia en Lima: vía auxiliar de Javier Prado Este
 
-En el proyecto final de carrera de **Muñoz Valiente y Salhua Vicuña (UTEC, 2026)**, dos pasadas de video generaron **4 849 fotogramas** y un mosaico con **16 unidades de muestra** delimitadas en San Borja. La comparación con la inspección de campo abarcó tres unidades consecutivas. El trabajo de campo a pie tomó **90 minutos** y transcribir los apuntes a Excel tomó **80 minutos**. La revisión con el visor de tesis, todavía en desarrollo y guiada por la ficha manual, tomó **320 minutos** en esas tres unidades, aparte del procesamiento de imágenes. Los tiempos describen la campaña de tesis. Medir el tiempo total de Chapa Tu Bache requiere un piloto propio. *Fuente: proyecto final de carrera, tablas 17, 19, 20 y 24.*
-
-![Visor de la tesis con la UM006 resaltada en el mapa de Javier Prado Este y la segmentación automática de grietas sobre el mosaico.](docs/javier-prado-um006-visor.webp)
-
-*Visor de la tesis. El mapa ubica la UM006 y el panel lateral muestra la segmentación automática de grietas. Captura del proyecto final de carrera de Muñoz Valiente y Salhua Vicuña (UTEC, 2026). Mapa base © Esri.*
-
-![Editor CAD de la tesis para la UM006. La barra de herramientas permite medir y editar sobre el mosaico y la capa activa muestra los contornos de piel de cocodrilo.](docs/javier-prado-um006-cad.png)
-
-*Editor CAD de la tesis. El evaluador revisa los contornos, mide los deterioros y corrige el inventario por capas antes del cálculo del PCI.*
-
-<img src="docs/ficha-pci-um001-avance-7.png" width="720" alt="Ficha de inspección y cálculo del PCI de la UM001. Incluye datos de la muestra, esquema, catálogo de fallas, cantidades, valores deducidos y condición del pavimento.">
-
-*Ficha de inspección de la UM001, exportada durante el Avance 7 e incluida como ejemplo del formato. Muestra cómo se documentan las cantidades, los valores deducidos y el resultado del PCI. La comparación de campo usa los resultados finales de la tesis.*
-
-**Qué faltó registrar.** En la **UM001**, el equipo anotó **un bache en campo y cero en el inventario digital**. En la **UM002**, el PCI de campo y el del software difirieron en solo **un punto**, aunque la longitud registrada de grietas fue de **49,11 m en campo y 4,51 m en el software**. Parte de una grieta de borde quedó fuera del mosaico. Ambos casos muestran por qué conviene verificar la cobertura y revisar las cantidades por tipo de deterioro, incluso cuando los valores globales de PCI son cercanos. *Fuente: proyecto final de carrera, tablas 19 y 20.*
+En San Borja, la inspección a pie de **tres unidades de muestra** tomó **90 minutos** y pasar los apuntes a Excel tomó **80 minutos adicionales**. En la **UM001** se registró **un bache en campo que no quedó en el inventario digital**. El caso documenta dos dificultades de la inspección: el tiempo de pasar de la observación al registro y la necesidad de comprobar que el inventario incluya los daños observados en campo. *Fuente: Muñoz Valiente y Salhua Vicuña (UTEC, 2026), proyecto final de carrera, tablas 20 y 24.*
 
 Pasar parte de la medición a gabinete también puede reducir la exposición del inspector al tránsito. En las evaluaciones que describen Lane y Cheng, el levantamiento manual requirió control de tránsito. La FHWA identifica variabilidad entre evaluadores y advierte que, al trabajar con imágenes, la resolución y el contraste influyen en los deterioros que se logran distinguir. [Lane y Cheng (2023), Mineta Transportation Institute](https://transweb.sjsu.edu/sites/default/files/2202-Cheng-Pavement-Condition-Survey-Drones.pdf#page=12) · [FHWA, guía de calidad de datos de pavimentos](https://www.fhwa.dot.gov/pavement/management/qm/data_qm_guide.pdf#page=57)
 
-**Qué aporta Chapa Tu Bache.** La demo aborda la medición que faltó para los baches en el flujo digital de tesis. Usa la máscara RGB para delimitar el bache y los puntos XYZ de la misma captura para medirlo respecto al pavimento circundante y proponer una severidad revisable. Fan et al. documentan cómo la geometría estéreo permite identificar depresiones respecto a un modelo de la superficie vial. [Fan et al. (2020), IEEE Transactions on Image Processing](https://doi.org/10.1109/TIP.2019.2933750)
+**Qué aporta Chapa Tu Bache.** La demo delimita el bache con una máscara sobre la foto RGB y usa los puntos XYZ de la misma captura para medirlo respecto al pavimento circundante y proponer una severidad que el inspector puede verificar. Fan et al. documentan cómo la geometría estéreo permite identificar depresiones respecto a un modelo de la superficie vial. [Fan et al. (2020), IEEE Transactions on Image Processing](https://doi.org/10.1109/TIP.2019.2933750)
 
 **Usuarios.** Inspectores viales, equipos de conservación municipal e ingenieros que preparan levantamientos de PCI.
 
 **Qué cambia.** Con una captura RGB y su nube XYZ, el inspector recibe un contorno propuesto, área, diámetro medio, profundidad máxima observada y una propuesta de severidad ASTM. Puede girar la nube 360°, revisar el contorno sobre la fotografía y decidir si acepta la lectura o si requiere volver al campo.
-
-**Relación con la tesis.** Causa Asfáltica desarrolla una herramienta CAD propia para PCI que ya automatiza el procesamiento de grietas longitudinales y transversales. Chapa Tu Bache explora cómo incorporar la medición de baches en ese flujo. El CAD de tesis y su código se mantienen en un proyecto independiente. Esta entrega cubre la segmentación, medición y severidad del bache. El cálculo del PCI total por unidad de muestra queda para la integración posterior.
 
 ## 2. Cómo probar la solución — criterio B
 
@@ -147,7 +131,7 @@ La figura muestra la entrada de **384 × 384 px** del paper. Nuestra implementac
 - **Costo.** La ejecución local tiene un costo incremental de **US$0 en licencias de software y llamadas API** si ya se dispone de un equipo compatible. El levantamiento de datos y el tiempo de revisión tienen costos propios. Un servicio web con inferencia en vivo requiere memoria y cómputo en el servidor.
 - **Datos.** RGB en PNG y nube MATLAB con `xyzPoints` de dimensiones H × W × 3, registrada píxel a píxel, en milímetros y con Z de cámara positiva. Un piloto podría obtenerlas de visión estéreo calibrada o reconstrucción 3D validada.
 - **Límites.** Sombras, bordes débiles, falta de puntos, errores de registro y cambios de escala pueden afectar el contorno o las medidas. Para pares nuevos se usa escala 0,80×; la selección por IoU está disponible en los diez ejemplos con referencia. Cuando una medida cae fuera de la tabla, el visor enseña la causa. Una profundidad menor a 1 cm se identifica explícitamente y el mínimo tabulado para diámetros de 100 a 750 mm es 13 mm.
-- **Piloto.** Primero, levantar un tramo peruano con RGB, nube calibrada y mediciones independientes de campo. Segundo, evaluar detección, error geométrico y concordancia de severidad con un conjunto reservado. Tercero, integrar la salida de baches con el inventario del CAD y contrastar el PCI calculado frente al procedimiento de inspección.
+- **Piloto.** Primero, levantar un tramo peruano con RGB, nube calibrada y mediciones independientes de campo. Segundo, evaluar detección, error geométrico y concordancia de severidad con un conjunto reservado. Tercero, contrastar las mediciones y la severidad con la ficha de inspección y evaluar cómo incorporar esos registros a un inventario PCI.
 
 ## 5. Componentes reutilizados y licencias
 
@@ -158,7 +142,7 @@ La figura muestra la entrada de **384 × 384 px** del paper. Nuestra implementac
 | PotholeBAF-Net | Maha Mesfer Alghamdi y Yakoop Qasim. Arquitectura descrita en un artículo **CC BY 4.0**. El código de esta entrega es la implementación de Causa Asfáltica y el checkpoint procede de su entrenamiento. [Artículo y licencia](https://doi.org/10.3390/s26154796) | Sí |
 | EfficientNet-B3 y pesos iniciales | Arquitectura de Mingxing Tan y Quoc V. Le. Se inicializó con `IMAGENET1K_V1` de TorchVision, cuyos pesos se atribuyen a Ross Wightman y sus colaboradores. TorchVision publica su código bajo **BSD-3-Clause** y señala que los pesos preentrenados pueden tener términos propios de sus datos. [EfficientNet](https://proceedings.mlr.press/v97/tan19a.html) · [TorchVision y términos de pesos](https://github.com/pytorch/vision) | Sí |
 | Dependencias | [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE), [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) y [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) bajo **BSD-3-Clause**. [OpenCV](https://github.com/opencv/opencv/blob/4.x/LICENSE) bajo **Apache-2.0**. [Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE) bajo **HPND**. [Albumentations 2.0.8](https://albumentations.ai/docs/license/) bajo **MIT**. [Matplotlib](https://matplotlib.org/stable/project/license.html) bajo su licencia basada en la **PSF**. [Python](https://docs.python.org/3/license.html) bajo la **PSF License**. | Sí |
-| CAD de tesis, módulo de grietas y base experimental del modelo | Trabajo previo propio de Causa Asfáltica. El CAD para PCI y su flujo de grietas longitudinales y transversales son un proyecto de tesis separado. El código de segmentación, el entrenamiento y la primera versión del visor ya tenían trabajo previo al 5 de diciembre. | Sí |
+| Base experimental de Chapa Tu Bache | Trabajo previo propio de Causa Asfáltica en el código de segmentación, el entrenamiento y la primera versión del visor. | Sí |
 | Entrega CT-122 | Documentación, empaquetado reproducible y preparación de la demo de Chapa Tu Bache para el hackathon. | No |
 | ONNX, ONNX Runtime Web y Pyodide | [ONNX (Apache-2.0)](https://github.com/onnx/onnx/blob/main/LICENSE), [ONNX Runtime Web (MIT)](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) y [Pyodide (MPL-2.0)](https://github.com/pyodide/pyodide/blob/main/LICENSE). Ejecutan la segmentación y el análisis de XYZ dentro del navegador. | Sí |
 | Space Grotesk | [Space Grotesk](https://github.com/floriankarsten/space-grotesk), de Florian Karsten y colaboradores. **SIL Open Font License 1.1**. El sitio incluye el aviso de licencia distribuido junto con la fuente. | Sí |
