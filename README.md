@@ -60,7 +60,9 @@ Como referencia del riesgo de trabajar cerca de vehículos, NIOSH registró **1 
 
 ### Validación de la necesidad con Gestión y Desarrollo Vial Perú
 
-<img src="docs/evidencia/logo-gdv.png" width="235" alt="Logo de Gestión y Desarrollo Vial Perú (GDV).">
+<p align="center">
+  <img src="docs/evidencia/logo-gdv.png" width="235" alt="Logo de Gestión y Desarrollo Vial Perú (GDV).">
+</p>
 
 Para **Gestión y Desarrollo Vial Perú (GDV)**, la prioridad es poder **volver al lugar exacto de cada deterioro** y repetir la medición con los mismos parámetros. En el levantamiento de sus necesidades, GDV señaló dificultades de georreferenciación con sus equipos de auscultación y planteó tres objetivos para su operación.
 
@@ -68,9 +70,12 @@ Para **Gestión y Desarrollo Vial Perú (GDV)**, la prioridad es poder **volver 
 - **Estandarizar la captura.** Mantener fija la distancia entre la cámara y el pavimento y orientar la cámara perpendicularmente a la calzada. GDV propuso combinar GPS y odómetro y usar unidades de inspección de **4 × 50 m**.
 - **Registrar el bache con evidencia visual y medidas comparables.** Conservar la imagen y el contorno del deterioro, y reportar el área, el diámetro medio, la profundidad máxima y la severidad para que el inspector pueda revisar el registro.
 
-<img src="docs/evidencia/medicion-regla-campo.png" width="360" alt="El ingeniero Jhon y Alex Salhua durante la medición de un bache con regla y cinta en la calzada.">
-
-*El ingeniero Jhon y Alex Salhua durante una medición de campo. La regla recta sirve de referencia para medir la profundidad respecto a la superficie de la calzada.*
+<p align="center">
+  <img src="docs/evidencia/medicion-regla-campo.png" width="460" alt="El ingeniero Jhon Peña Loza y Alex Salhua durante la medición de un bache con regla y cinta en la calzada.">
+</p>
+<p align="center">
+  <em>El ingeniero Jhon Peña Loza y Alex Salhua durante una medición de campo. La regla recta sirve de referencia para medir la profundidad respecto a la superficie de la calzada.</em>
+</p>
 
 La demo ya usa el par **RGB + XYZ alineado y calibrado en milímetros** para entregar el contorno y medidas con un criterio común. Asociar cada detección con coordenadas GPS y con su posición a lo largo del tramo queda para el piloto de campo.
 
