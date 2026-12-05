@@ -27,7 +27,9 @@
 
 ## 2. Cómo probar la solución — criterio B
 
-**[Abrir la demo de Chapa Tu Bache](https://demo-vercel-chi-wheat.vercel.app/).** Elige uno de los diez fotogramas y pulsa **Ver resultado**. La demo incluye resultados precalculados, máscaras, comparación de severidad, tabla ASTM y un visor 3D interactivo. Se abre en el navegador sin instalación ni cuenta. La imagen RGB se carga desde el repositorio público de Fan.
+**[Abrir Chapa Tu Bache en Vercel](https://demo-vercel-chi-wheat.vercel.app/).** Abre **Ver casos de prueba** y selecciona uno de los diez fotogramas. El visor muestra el resultado precalculado, el IoU, la comparación con la máscara manual, el relieve 3D y la tabla ASTM.
+
+En **Analizar archivos propios**, selecciona el PNG y el MAT alineados. La inferencia y las mediciones se ejecutan en el navegador. La primera carga descarga el modelo y las bibliotecas de análisis. El visor presenta la máscara, el relieve y la severidad estimada. Resalta la celda ASTM aplicable o indica qué requisito quedó fuera de rango. La validación manual y el IoU requieren una anotación, por lo que la vista de archivos propios muestra los resultados del modelo.
 
 **Prueba local con archivos propios.** Para ejecutar inferencia con un par PNG y MAT, sigue los pasos de preparación.
 
@@ -49,11 +51,24 @@ python3.11 -m venv .venv
 
 **Qué automatiza.** La herramienta obtiene el contorno y propone la clase de severidad conforme a ASTM D6433-18. Para una captura de Fan con etiqueta asociada, compara la predicción píxel a píxel con la referencia y muestra su IoU. El área y la profundidad de referencia usan la máscara manual sobre la misma nube, por lo que el error compara las dos estimaciones geométricas.
 
+<details>
+<summary>Regenerar el sitio estático</summary>
+
+```sh
+.venv/bin/python -m pip install onnx
+.venv/bin/python scripts/preparar_demo.py --todos
+.venv/bin/python scripts/exportar_onnx.py /tmp/ct122-potholebaf.onnx
+.venv/bin/python scripts/exportar_vercel.py /tmp/ct122-sitio --modelo /tmp/ct122-potholebaf.onnx
+```
+
+El sitio exportado se sirve por HTTP o HTTPS. Vercel aloja los archivos estáticos y el navegador obtiene los runtimes ONNX y Pyodide desde jsDelivr.
+</details>
+
 ## 3. Uso de IA — criterio C
 
 | Herramienta o modelo | Uso | Dónde corre |
 |---|---|---|
-| PotholeBAF-Net, arquitectura de Alghamdi y Qasim | Segmentación binaria del bache. Adaptación local a 572 × 572 y checkpoint entrenado por Causa Asfáltica | Inferencia PyTorch en CPU local |
+| PotholeBAF-Net, arquitectura de Alghamdi y Qasim | Segmentación binaria del bache. Adaptación a 572 × 572 y checkpoint entrenado por Causa Asfáltica | PyTorch en modo local y ONNX Runtime Web en el navegador |
 | Codex / ChatGPT de OpenAI | Apoyo para implementar, probar y documentar el prototipo | Durante el desarrollo |
 
 **Flujo automatizado.** El flujo de ejecución es una cadena de visión por computador con revisión humana. PotholeBAF-Net segmenta el RGB. La geometría ajusta un plano al pavimento alrededor del contorno y estima área, diámetro y profundidad a partir de XYZ. Las reglas de ASTM asignan severidad según diámetro y profundidad. La interfaz enseña las entradas y los resultados intermedios para revisarlos. La orquestación por agentes no aplica a este flujo.
@@ -80,6 +95,7 @@ python3.11 -m venv .venv
 | Dependencias | [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE), [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) y [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) bajo **BSD-3-Clause**. [OpenCV](https://github.com/opencv/opencv/blob/4.x/LICENSE) bajo **Apache-2.0**. [Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE) bajo **HPND**. [Albumentations 2.0.8](https://albumentations.ai/docs/license/) bajo **MIT**. [Matplotlib](https://matplotlib.org/stable/project/license.html) bajo su licencia basada en la **PSF**. [Python](https://docs.python.org/3/license.html) bajo la **PSF License**. | Sí |
 | CAD de tesis, módulo de grietas y base experimental del modelo | Trabajo previo propio de Causa Asfáltica. El CAD para PCI y su flujo de grietas longitudinales y transversales son un proyecto de tesis separado. El código de segmentación, el entrenamiento y la primera versión del visor ya tenían trabajo previo al 5 de diciembre. | Sí |
 | Entrega CT-122 | Documentación, empaquetado reproducible y preparación de la demo de Chapa Tu Bache para el hackathon. | No |
+| ONNX, ONNX Runtime Web y Pyodide | [ONNX (Apache-2.0)](https://github.com/onnx/onnx/blob/main/LICENSE), [ONNX Runtime Web (MIT)](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) y [Pyodide (MPL-2.0)](https://github.com/pyodide/pyodide/blob/main/LICENSE). Ejecutan la segmentación y el análisis de XYZ dentro del navegador. | Sí |
 
 **Créditos adicionales de Fan.** Rui Fan, Umar Ozgunalp, Brett Hosking, Ming Liu e Ioannis Pitas, *Pothole Detection Based on Disparity Transformation and Road Surface Modeling*. Rui Fan, Xiao Ai y Naim Dahnoun, *Road Surface 3D Reconstruction Based on Dense Subpixel Disparity Map Estimation*. [Artículo de detección](https://doi.org/10.1109/TIP.2019.2933750) · [Citas solicitadas por los autores](https://github.com/ruirangerfan/stereo_pothole_datasets)
 
