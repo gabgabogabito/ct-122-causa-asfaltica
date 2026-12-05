@@ -105,7 +105,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory "Output Final/visor"
 
 Abre [127.0.0.1:8765](http://127.0.0.1:8765/) en Chrome. El visor lleva las diez muestras precalculadas y el modelo ONNX. La carga de archivos propios requiere Internet para obtener los runtimes ONNX y Pyodide. Para reproducir la evaluación o usar la API de Python, instala `Modelo/requirements.txt` en un entorno Python 3.11 y usa `scripts/preparar_demo.py` para obtener los pares originales, o `scripts/preparar_demo.py --todos` para preparar los diez.
 
-**Qué automatiza.** La herramienta obtiene el contorno y propone la clase de severidad conforme a ASTM D6433-18. Para una captura de Fan con etiqueta asociada, compara la predicción píxel a píxel con la referencia y muestra su IoU. El área y la profundidad de referencia usan la máscara manual sobre la misma nube, por lo que el error compara las dos estimaciones geométricas.
+**Qué automatiza.** La herramienta obtiene el contorno y propone la clase de severidad conforme a ASTM D6433-18. Para una captura de prueba con etiqueta asociada, compara la predicción píxel a píxel con la referencia y muestra su IoU. El área y la profundidad de referencia usan la máscara manual sobre la misma nube, por lo que el error compara las dos estimaciones geométricas.
 
 <details>
 <summary>Regenerar el sitio estático</summary>
