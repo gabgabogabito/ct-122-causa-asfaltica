@@ -6,7 +6,7 @@ import shutil
 
 VISOR = Path(__file__).resolve().parents[1] / "Output Final" / "visor"
 FAN = "https://raw.githubusercontent.com/ruirangerfan/stereo_pothole_datasets/master"
-ASSETS = ("ejemplos.js", "nube.js", "portada.jpg", "marca.svg", "encuadre-animado.gif")
+ASSETS = ("ejemplos.js", "nube.js", "portada.jpg", "marca.svg", "encuadre-animado.gif", "encuadre-ascii.gif")
 
 
 def replace_once(source, old, new):
@@ -58,6 +58,8 @@ def export(destination, samples):
             <button class="primary" type="submit"><span>Ver resultado</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button>
           </form>"""
     html = replace_once(html, '<form id="upload-form" hidden>', section+'\n          <form id="upload-form" hidden>')
+    html = replace_once(html, '<div class="wrap mast-inner">',
+        '<div class="wrap mast-inner">\n      <img class="ascii-brand" src="encuadre-ascii.gif" width="448" height="448" alt="" aria-hidden="true">')
     html = replace_once(html, '<i></i> Sistema local', '<i></i> Demo interactiva')
     html = replace_once(html, 'Nueva inspección</button>', 'Ver otro ejemplo</button>')
     html = replace_once(html, 'Analizando el bache<span>', 'Abriendo el ejemplo<span>')
@@ -66,6 +68,8 @@ def export(destination, samples):
     css += """
 .demo-select {display:block; width:100%; margin:8px 0 12px; padding:12px; color:var(--ink); background:var(--well); border:1px solid var(--line); border-radius:5px}
 #demo-form {padding-bottom:4px}
+.ascii-brand {display:block; flex:none; width:clamp(48px,8vw,86px); height:auto; margin-block:2px}
+@media (prefers-reduced-motion: reduce) {.ascii-brand {display:none}}
 """
     (destination / "estilos.css").write_text(css)
     app = (VISOR / "app.js").read_text()
